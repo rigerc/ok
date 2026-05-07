@@ -298,6 +298,37 @@ tasks:
 	assertStrings(t, plain.Hooks.AppPost, nil)
 }
 
+func TestListTasks_HookWarnings(t *testing.T) {
+	path := writeTaskfile(t, `version: '3'
+tasks:
+  dynamic:
+    desc: Dynamic app hook
+    cmds:
+      - task: _run
+        vars: {APP: '{{.APP}}'}
+  missing:
+    desc: Missing app hooks
+    cmds:
+      - task: _run
+        vars: {APP: api}
+  _run:
+    internal: true
+    cmds: [':']
+`)
+	tasks, err := taskfile.ListTasks(path)
+	if err != nil {
+		t.Fatalf("ListTasks: %v", err)
+	}
+	byName := make(map[string]taskfile.Task)
+	for _, tk := range tasks {
+		byName[tk.Name] = tk
+	}
+	if len(byName["dynamic"].HookWarnings) == 0 {
+		t.Fatal("expected dynamic APP warning")
+	}
+	assertStrings(t, byName["missing"].HookWarnings, []string{"app pre hook _api:pre not found", "app post hook _api:post not found"})
+}
+
 func TestListTasks_HooksIgnoreNoopCommands(t *testing.T) {
 	path := writeTaskfile(t, `version: '3'
 tasks:

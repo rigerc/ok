@@ -33,18 +33,19 @@ func TestFormatTaskOptionIncludesAliases(t *testing.T) {
 
 func TestFormatTaskDetailsIncludesRichMetadata(t *testing.T) {
 	got := formatTaskDetails(taskfile.Task{
-		Name:      "test",
-		Desc:      "Run tests",
-		Summary:   "Runs all packages",
-		Aliases:   []string{"t"},
-		Deps:      []string{"build"},
-		Sources:   []string{"**/*.go"},
-		Generates: []string{"coverage.out"},
-		Platforms: []string{"linux"},
-		Prompt:    "Run now?",
-		Dir:       "backend",
+		Name:         "test",
+		Desc:         "Run tests",
+		Summary:      "Runs all packages",
+		Aliases:      []string{"t"},
+		Deps:         []string{"build"},
+		Sources:      []string{"**/*.go"},
+		Generates:    []string{"coverage.out"},
+		Platforms:    []string{"linux"},
+		Prompt:       "Run now?",
+		Dir:          "backend",
+		HookWarnings: []string{"app pre hook missing"},
 	})
-	for _, want := range []string{"Run tests", "Runs all packages", "aliases: t", "deps: build", "sources: **/*.go", "generates: coverage.out", "platforms: linux", "prompt: Run now?", "dir: backend"} {
+	for _, want := range []string{"Run tests", "Runs all packages", "aliases: t", "deps: build", "sources: **/*.go", "generates: coverage.out", "platforms: linux", "prompt: Run now?", "dir: backend", "hook warnings: app pre hook missing"} {
 		if !strings.Contains(got, want) {
 			t.Fatalf("details = %q, want %q", got, want)
 		}

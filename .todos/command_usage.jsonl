@@ -120,3 +120,8 @@
 {"ts":"2026-05-08T00:30:50.290144651+02:00","cmd":"ws","sub":"tag","session":"ses_ab450c","ok":true,"dur_ms":689}
 {"ts":"2026-05-08T00:33:38.10125252+02:00","cmd":"ws","sub":"log","session":"ses_ab450c","ok":true,"dur_ms":84}
 {"ts":"2026-05-08T00:33:38.266487248+02:00","cmd":"review","session":"ses_ab450c","ok":true,"dur_ms":153}
+{"ts":"2026-05-08T00:33:44.657127709+02:00","cmd":"ws","sub":"handoff","flags":{"done":"[Discoverability UI work committed in 758744a]","remaining":"[Interactive pre-run option toggles (td-880c51) remain open; run flags are available but there is no wizard-style toggle UI.]"},"session":"ses_ab450c","ok":true,"dur_ms":723}
+{"ts":"2026-05-08T00:33:50.59313867+02:00","cmd":"ws","sub":"start","session":"ses_ab450c","ok":true,"dur_ms":126}
+{"ts":"2026-05-08T00:33:50.82562901+02:00","cmd":"ws","sub":"tag","session":"ses_ab450c","ok":true,"dur_ms":486}
+{"ts":"2026-05-08T00:38:00.460549131+02:00","cmd":"ws","sub":"log","session":"ses_ab450c","ok":true,"dur_ms":76}
+{"ts":"2026-05-08T00:38:00.614653495+02:00","cmd":"review","session":"ses_ab450c","ok":true,"dur_ms":146}

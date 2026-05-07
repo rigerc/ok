@@ -421,6 +421,9 @@ func formatTaskDetails(t taskfile.Task) string {
 	if t.Location != nil && t.Location.Taskfile != "" {
 		parts = append(parts, fmt.Sprintf("source: %s:%d", t.Location.Taskfile, t.Location.Line))
 	}
+	if len(t.HookWarnings) > 0 {
+		parts = append(parts, "hook warnings: "+strings.Join(t.HookWarnings, "; "))
+	}
 	return strings.Join(parts, "\n")
 }
 

@@ -31,6 +31,7 @@ type Task struct {
 	Watch         bool          `json:"watch,omitempty"`
 	Vars          []TaskVar     `json:"vars,omitempty"`
 	Hooks         *TaskHooks    `json:"hooks,omitempty"`
+	HookWarnings  []string      `json:"hook_warnings,omitempty"`
 }
 
 // TaskLocation points at a task definition in a Taskfile.
@@ -323,6 +324,7 @@ func enrichFromYAML(tasks []Task, path string) error {
 
 		// Detect APP variable from a `task: _run` invocation.
 		app := extractAppVar(def.Cmds)
+		t.HookWarnings = hookWarnings(def, dump.Tasks, app)
 
 		// Build hooks when any hook tier is present.
 		if hasGlobal || app != "" {
@@ -395,6 +397,36 @@ func enrichTaskFromRaw(t *Task, def taskDefRaw) {
 	}
 }
 
+func hookWarnings(def taskDefRaw, all map[string]taskDefRaw, app string) []string {
+	warnings := []string{}
+	if invokesRunTask(def.Cmds) && app == "" {
+		warnings = append(warnings, "task invokes _run but vars.APP is not a literal string")
+	}
+	if app == "" {
+		return warnings
+	}
+	if _, ok := all["_"+app+":pre"]; !ok {
+		warnings = append(warnings, "app pre hook _"+app+":pre not found")
+	}
+	if _, ok := all["_"+app+":post"]; !ok {
+		warnings = append(warnings, "app post hook _"+app+":post not found")
+	}
+	return warnings
+}
+
+func invokesRunTask(cmds []any) bool {
+	for _, c := range cmds {
+		m, ok := c.(map[string]any)
+		if !ok {
+			continue
+		}
+		if m["task"] == "_run" {
+			return true
+		}
+	}
+	return false
+}
+
 func extractAppVar(cmds []any) string {
 	for _, c := range cmds {
 		m, ok := c.(map[string]any)
@@ -408,7 +440,7 @@ func extractAppVar(cmds []any) string {
 		if !ok {
 			continue
 		}
-		if app, ok := vars["APP"].(string); ok {
+		if app, ok := vars["APP"].(string); ok && !strings.Contains(app, "{{") {
 			return app
 		}
 	}
