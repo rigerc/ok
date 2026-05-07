@@ -1,5 +1,4 @@
 version: '3'
-
 # Taskfile.yml
 # ------------
 # This file provides thin wrapper tasks around AI coding CLIs:
@@ -84,187 +83,185 @@ version: '3'
 # - `{{.EXIT_CODE}}` is available inside deferred commands/tasks.
 # - `:` is a POSIX shell no-op. It keeps placeholder hook tasks valid while they
 #   intentionally do nothing.
-
 tasks:
-  # Public wrapper for Claude.
-  # Keep this task small; add behavior to hooks or `_run`, not here.
-  claude:
-    desc: Run Claude with global and Claude-specific hooks
-    cmds:
-      - task: _run
-        vars: {APP: claude, COMMAND: 'claude {{.CLI_ARGS}}'}
-
-  # Public wrapper for Codex.
-  # Keep this task small; add behavior to hooks or `_run`, not here.
-  codex:
-    desc: Run Codex with global and Codex-specific hooks
-    cmds:
-      - task: _run
-        vars: {APP: codex, COMMAND: 'codex {{.CLI_ARGS}}'}
-
-  # Public wrapper for OpenCode.
-  # Keep this task small; add behavior to hooks or `_run`, not here.
-  opencode:
-    desc: Run OpenCode with global and OpenCode-specific hooks
-    cmds:
-      - task: _run
-        vars: {APP: opencode, COMMAND: 'opencode {{.CLI_ARGS}}'}
-
-  # Public wrapper for pi.
-  # Keep this task small; add behavior to hooks or `_run`, not here.
-  pi:
-    desc: Run pi with global and pi-specific hooks
-    cmds:
-      - task: _run
-        vars: {APP: pi, COMMAND: 'pi {{.CLI_ARGS}}'}
-
-  # Shared lifecycle runner used by every public wrapper task.
-  #
-  # Inputs:
-  #   APP     - stable app identifier, e.g. claude, codex, opencode, pi
-  #   COMMAND - concrete shell command to execute, including forwarded CLI args
-  #
-  # The post hooks are registered before COMMAND runs. This is important:
-  # if COMMAND fails, Task will still run deferred post hooks.
-  #
-  # Deferred tasks run in last-in-first-out order. Because `_app:post` is
-  # registered before `_global:post`, the global post hook runs first on unwind in
-  # some Task versions. If strict post ordering matters, test with `task --dry`
-  # and adjust registration order for the installed Task version.
-  _run:
-    internal: true
-    requires:
-      vars: [APP, COMMAND]
-    cmds:
-      - task: _global:pre
-        vars: {APP: '{{.APP}}'}
-      - task: _app:pre
-        vars: {APP: '{{.APP}}'}
-      - defer:
-          task: _app:post
-          vars: {APP: '{{.APP}}'}
-      - defer:
-          task: _global:post
-          vars: {APP: '{{.APP}}'}
-      - '{{.COMMAND}}'
-
-  # Dispatches to the app-specific pre hook based on APP.
-  #
-  # Example:
-  #   APP=claude -> task _claude:pre
-  #   APP=codex  -> task _codex:pre
-  #
-  # If you add a new public wrapper, make sure the matching `_<app>:pre` task
-  # exists or dispatch will fail.
-  _app:pre:
-    internal: true
-    requires:
-      vars: [APP]
-    cmds:
-      - task: _{{.APP}}:pre
-
-  # Dispatches to the app-specific post hook based on APP.
-  #
-  # Example:
-  #   APP=claude -> task _claude:post
-  #   APP=codex  -> task _codex:post
-  #
-  # `{{.EXIT_CODE}}` is available to the deferred post task and can be used by
-  # hook commands to branch on success/failure.
-  _app:post:
-    internal: true
-    requires:
-      vars: [APP]
-    cmds:
-      - task: _{{.APP}}:post
-
-  # Global pre hook.
-  #
-  # Runs before every wrapped app, regardless of which public task was called.
-  # Use this for shared setup such as environment checks, loading credentials,
-  # creating temporary directories, or printing consistent banners.
-  _global:pre:
-    internal: true
-    requires:
-      vars: [APP]
-    cmds:
-      # Add commands to run before every wrapped app.
-      # The current app name is available as {{.APP}}.
-      - echo "[global:pre] before {{.APP}}"
-
-  # Global post hook.
-  #
-  # Runs after every wrapped app, even when the app fails, because `_run`
-  # registers this task with `defer`.
-  #
-  # Use this for shared cleanup, notifications, status summaries, or restoring
-  # terminal/session state.
-  _global:post:
-    internal: true
-    requires:
-      vars: [APP]
-    cmds:
-      # Add commands to run after every wrapped app.
-      # The current app name is available as {{.APP}}.
-      # The wrapped app exit code is available as {{.EXIT_CODE}}.
-      - echo "[global:post] after {{.APP}} exit={{.EXIT_CODE}}"
-
-  # Claude-specific pre hook.
-  _claude:pre:
-    internal: true
-    cmds:
-      # Add commands to run before Claude.
-      - echo "[claude:pre] before Claude"
-
-  # Claude-specific post hook.
-  _claude:post:
-    internal: true
-    cmds:
-      # Add commands to run after Claude.
-      # {{.EXIT_CODE}} is available here.
-      - ':'
-
-  # Codex-specific pre hook.
-  _codex:pre:
-    internal: true
-    cmds:
-      # Add commands to run before Codex.
-      - ':'
-
-  # Codex-specific post hook.
-  _codex:post:
-    internal: true
-    cmds:
-      # Add commands to run after Codex.
-      # {{.EXIT_CODE}} is available here.
-      - echo "[codex:post] after Codex exit={{.EXIT_CODE}}"
-
-  # OpenCode-specific pre hook.
-  _opencode:pre:
-    internal: true
-    cmds:
-      # Add commands to run before OpenCode.
-      - echo "[opencode:pre] before OpenCode"
-
-  # OpenCode-specific post hook.
-  _opencode:post:
-    internal: true
-    cmds:
-      # Add commands to run after OpenCode.
-      # {{.EXIT_CODE}} is available here.
-      - echo "[opencode:post] after OpenCode exit={{.EXIT_CODE}}"
-
-  # pi-specific pre hook.
-  _pi:pre:
-    internal: true
-    cmds:
-      # Add commands to run before pi.
-      - echo "[pi:pre] before pi"
-
-  # pi-specific post hook.
-  _pi:post:
-    internal: true
-    cmds:
-      # Add commands to run after pi.
-      # {{.EXIT_CODE}} is available here.
-      - ':'
+    # Public wrapper for Claude.
+    # Keep this task small; add behavior to hooks or `_run`, not here.
+    claude:
+        desc: Run Claude with global and Claude-specific hooks
+        cmds:
+            - task: _run
+              vars: {APP: claude, COMMAND: 'claude {{.CLI_ARGS}}'}
+    # Public wrapper for Codex.
+    # Keep this task small; add behavior to hooks or `_run`, not here.
+    codex:
+        desc: Run Codex with global and Codex-specific hooks
+        cmds:
+            - task: _run
+              vars: {APP: codex, COMMAND: 'codex {{.CLI_ARGS}}'}
+    # Public wrapper for OpenCode.
+    # Keep this task small; add behavior to hooks or `_run`, not here.
+    opencode:
+        desc: Run OpenCode with global and OpenCode-specific hooks
+        cmds:
+            - task: _run
+              vars: {APP: opencode, COMMAND: 'opencode {{.CLI_ARGS}}'}
+    # Public wrapper for pi.
+    # Keep this task small; add behavior to hooks or `_run`, not here.
+    pi:
+        desc: Run pi with global and pi-specific hooks
+        cmds:
+            - task: _run
+              vars: {APP: pi, COMMAND: 'pi {{.CLI_ARGS}}'}
+    # Shared lifecycle runner used by every public wrapper task.
+    #
+    # Inputs:
+    #   APP     - stable app identifier, e.g. claude, codex, opencode, pi
+    #   COMMAND - concrete shell command to execute, including forwarded CLI args
+    #
+    # The post hooks are registered before COMMAND runs. This is important:
+    # if COMMAND fails, Task will still run deferred post hooks.
+    #
+    # Deferred tasks run in last-in-first-out order. Because `_app:post` is
+    # registered before `_global:post`, the global post hook runs first on unwind in
+    # some Task versions. If strict post ordering matters, test with `task --dry`
+    # and adjust registration order for the installed Task version.
+    _run:
+        internal: true
+        requires:
+            vars: [APP, COMMAND]
+        cmds:
+            - task: _global:pre
+              vars: {APP: '{{.APP}}'}
+            - task: _app:pre
+              vars: {APP: '{{.APP}}'}
+            - defer:
+                task: _app:post
+                vars: {APP: '{{.APP}}'}
+            - defer:
+                task: _global:post
+                vars: {APP: '{{.APP}}'}
+            - '{{.COMMAND}}'
+    # Dispatches to the app-specific pre hook based on APP.
+    #
+    # Example:
+    #   APP=claude -> task _claude:pre
+    #   APP=codex  -> task _codex:pre
+    #
+    # If you add a new public wrapper, make sure the matching `_<app>:pre` task
+    # exists or dispatch will fail.
+    _app:pre:
+        internal: true
+        requires:
+            vars: [APP]
+        cmds:
+            - task: _{{.APP}}:pre
+    # Dispatches to the app-specific post hook based on APP.
+    #
+    # Example:
+    #   APP=claude -> task _claude:post
+    #   APP=codex  -> task _codex:post
+    #
+    # `{{.EXIT_CODE}}` is available to the deferred post task and can be used by
+    # hook commands to branch on success/failure.
+    _app:post:
+        internal: true
+        requires:
+            vars: [APP]
+        cmds:
+            - task: _{{.APP}}:post
+    # Global pre hook.
+    #
+    # Runs before every wrapped app, regardless of which public task was called.
+    # Use this for shared setup such as environment checks, loading credentials,
+    # creating temporary directories, or printing consistent banners.
+    _global:pre:
+        internal: true
+        requires:
+            vars: [APP]
+        cmds:
+            # Add commands to run before every wrapped app.
+            # The current app name is available as {{.APP}}.
+            - echo "[global:pre] before {{.APP}}"
+    # Global post hook.
+    #
+    # Runs after every wrapped app, even when the app fails, because `_run`
+    # registers this task with `defer`.
+    #
+    # Use this for shared cleanup, notifications, status summaries, or restoring
+    # terminal/session state.
+    _global:post:
+        internal: true
+        requires:
+            vars: [APP]
+        cmds:
+            # Add commands to run after every wrapped app.
+            # The current app name is available as {{.APP}}.
+            # The wrapped app exit code is available as {{.EXIT_CODE}}.
+            - echo "[global:post] after {{.APP}} exit={{.EXIT_CODE}}"
+    # Claude-specific pre hook.
+    _claude:pre:
+        internal: true
+        cmds:
+            # Add commands to run before Claude.
+            - echo "[claude:pre] before Claude"
+    # Claude-specific post hook.
+    _claude:post:
+        internal: true
+        cmds:
+            # Add commands to run after Claude.
+            # {{.EXIT_CODE}} is available here.
+            - ':'
+    # Codex-specific pre hook.
+    _codex:pre:
+        internal: true
+        cmds:
+            # Add commands to run before Codex.
+            - ':'
+    # Codex-specific post hook.
+    _codex:post:
+        internal: true
+        cmds:
+            # Add commands to run after Codex.
+            # {{.EXIT_CODE}} is available here.
+            - echo "[codex:post] after Codex exit={{.EXIT_CODE}}"
+    # OpenCode-specific pre hook.
+    _opencode:pre:
+        internal: true
+        cmds:
+            # Add commands to run before OpenCode.
+            - echo "[opencode:pre] before OpenCode"
+    # OpenCode-specific post hook.
+    _opencode:post:
+        internal: true
+        cmds:
+            # Add commands to run after OpenCode.
+            # {{.EXIT_CODE}} is available here.
+            - echo "[opencode:post] after OpenCode exit={{.EXIT_CODE}}"
+    # pi-specific pre hook.
+    _pi:pre:
+        internal: true
+        cmds:
+            # Add commands to run before pi.
+            - echo "[pi:pre] before pi"
+    # pi-specific post hook.
+    _pi:post:
+        internal: true
+        cmds:
+            # Add commands to run after pi.
+            # {{.EXIT_CODE}} is available here.
+            - ':'
+    top:
+        desc: Run top with global and top-specific hooks
+        cmds:
+            - task: _run
+              vars:
+                APP: top
+                COMMAND: 'top {{.CLI_ARGS}}'
+    _top:pre:
+        internal: true
+        cmds:
+            - ':'
+    _top:post:
+        internal: true
+        cmds:
+            - ':'

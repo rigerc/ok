@@ -18,6 +18,8 @@ It is designed for projects that use Task as their automation layer but want a f
 - Taskfile discovery with `--taskfile`, `--dir`, and `--global`.
 - Common Task flag forwarding: `--dry`, `--force`, `--watch`, `--parallel`, `--concurrency`, `--failfast`, `--output`, `--color`, `--yes`, `--interactive`, `--verbose`, `--silent`, `--status`, and `--summary`.
 - Optional hook convention previews for `_global:pre`, `_global:post`, `_<app>:pre`, and `_<app>:post`.
+- Add new wrapper commands with `ok add cmd1 cmd2` or an interactive wizard.
+- Remove wrapper commands with `ok rem cmd1 cmd2` or an interactive picker.
 - Shell completions for Bash, Zsh, Fish, and PowerShell.
 - `gen-example` command for writing the bundled example Taskfile.
 
@@ -111,6 +113,8 @@ ok list --list-all --sort none
 ok [task] [-- args...]
 ok run [task] [-- args...]
 ok list [--json] [--list-all] [--sort default|alphanumeric|none]
+ok add [cmd...]
+ok rem [cmd...]
 ok gen-example
 ok completion [bash|zsh|fish|powershell]
 ```
@@ -140,6 +144,18 @@ ok run dev --watch --interval 500ms
 
 # Pass arguments through to CLI_ARGS
 ok run release -- --tag v1.2.3
+
+# Add wrapper tasks and matching placeholder hooks
+ok add gemini aider
+
+# Start the add wizard
+ok add
+
+# Remove wrapper tasks and matching placeholder hooks
+ok rem gemini aider
+
+# Start the remove picker
+ok rem
 ```
 
 ### Shell completion

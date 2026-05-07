@@ -1,0 +1,153 @@
+version: '3'
+
+# Demo.yml
+# --------
+# A feature tour for ok's Taskfile frontend.
+#
+# Try:
+#   ok --taskfile Demo.yml
+#   ok --taskfile Demo.yml list --json
+#   ok --taskfile Demo.yml run greet
+#   ok --taskfile Demo.yml run echo-args -- --hello world
+#   ok --taskfile Demo.yml run build --dry
+#
+# This file demonstrates:
+# - descriptions, summaries, aliases, deps, sources/generates, status checks
+# - required variable prompts with enum choices
+# - CLI argument passthrough via {{.CLI_ARGS}}
+# - ok's optional global/app hook preview convention
+# - internal helper tasks hidden from normal listings
+
+tasks:
+  greet:
+    desc: Prompt for a name and environment, then print a greeting
+    summary: |
+      Demonstrates ok's required-variable form. ENV is rendered as a select
+      because it declares an enum, while NAME is rendered as a text input.
+    aliases: [hello]
+    requires:
+      vars:
+        - NAME
+        - name: ENV
+          enum: [dev, staging, prod]
+    cmds:
+      - echo "Hello {{.NAME}} from {{.ENV}}"
+
+  echo-args:
+    desc: Echo arguments passed after --
+    summary: |
+      Demonstrates Task's CLI_ARGS support. Run:
+        ok --taskfile Demo.yml run echo-args -- --flag value
+    aliases: [args]
+    cmds:
+      - echo "CLI_ARGS={{.CLI_ARGS}}"
+      - echo "CLI_ARGS_LIST={{.CLI_ARGS_LIST}}"
+
+  build:
+    desc: Build the demo artifact
+    summary: Demonstrates deps, sources, generates, status, dir, label, and watch metadata.
+    aliases: [b]
+    deps: [clean]
+    sources:
+      - Demo.yml
+    generates:
+      - .demo/build.txt
+    status:
+      - test -f .demo/build.txt
+    dir: .
+    label: demo build
+    watch: true
+    cmds:
+      - mkdir -p .demo
+      - echo "built at $(date)" > .demo/build.txt
+      - echo "wrote .demo/build.txt"
+
+  deploy:
+    desc: Deploy with lifecycle hooks
+    summary: |
+      Demonstrates ok's hook preview convention. In the picker, select this
+      task and press Tab to expand the global and app-specific hook commands.
+    aliases: [ship]
+    prompt: Deploy the demo app?
+    requires:
+      vars:
+        - name: TARGET
+          enum: [local, preview, production]
+    cmds:
+      - task: _run
+        vars:
+          APP: demo
+          COMMAND: 'echo "deploying to {{.TARGET}} with args: {{.CLI_ARGS}}"'
+
+  lint:
+    desc: Run a placeholder linter
+    platforms: [linux, darwin]
+    cmds:
+      - echo "lint ok"
+
+  ci:
+    desc: Run the full demo pipeline
+    deps: [lint, build]
+    cmds:
+      - echo "ci ok"
+
+  clean:
+    desc: Remove demo artifacts
+    cmds:
+      - rm -rf .demo
+
+  # Shared lifecycle runner used by deploy.
+  _run:
+    internal: true
+    requires:
+      vars: [APP, COMMAND]
+    cmds:
+      - task: _global:pre
+        vars: {APP: '{{.APP}}'}
+      - task: _app:pre
+        vars: {APP: '{{.APP}}'}
+      - defer:
+          task: _app:post
+          vars: {APP: '{{.APP}}'}
+      - defer:
+          task: _global:post
+          vars: {APP: '{{.APP}}'}
+      - '{{.COMMAND}}'
+
+  _app:pre:
+    internal: true
+    requires:
+      vars: [APP]
+    cmds:
+      - task: _{{.APP}}:pre
+
+  _app:post:
+    internal: true
+    requires:
+      vars: [APP]
+    cmds:
+      - task: _{{.APP}}:post
+
+  _global:pre:
+    internal: true
+    requires:
+      vars: [APP]
+    cmds:
+      - echo "[global:pre] before {{.APP}}"
+
+  _global:post:
+    internal: true
+    requires:
+      vars: [APP]
+    cmds:
+      - echo "[global:post] after {{.APP}} exit={{.EXIT_CODE}}"
+
+  _demo:pre:
+    internal: true
+    cmds:
+      - echo "[demo:pre] preparing demo deploy"
+
+  _demo:post:
+    internal: true
+    cmds:
+      - echo "[demo:post] cleaning up demo deploy exit={{.EXIT_CODE}}"
