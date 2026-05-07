@@ -110,3 +110,8 @@
 {"ts":"2026-05-08T00:20:02.40743479+02:00","cmd":"ws","sub":"tag","session":"ses_ab450c","ok":true,"dur_ms":603}
 {"ts":"2026-05-08T00:21:26.851155973+02:00","cmd":"ws","sub":"log","session":"ses_ab450c","ok":true,"dur_ms":82}
 {"ts":"2026-05-08T00:21:27.005698805+02:00","cmd":"review","session":"ses_ab450c","ok":true,"dur_ms":143}
+{"ts":"2026-05-08T00:21:34.469647716+02:00","cmd":"ws","sub":"handoff","flags":{"decision":"[Direct run treats the first pre-dash arg as task name and forwards remaining/dash args to Task after --]","done":"[Task execution UX implemented and committed in 19402e1]","review":"true"},"session":"ses_ab450c","ok":true,"dur_ms":565}
+{"ts":"2026-05-08T00:21:47.5362671+02:00","cmd":"ws","sub":"start","session":"ses_ab450c","ok":true,"dur_ms":137}
+{"ts":"2026-05-08T00:21:47.744792453+02:00","cmd":"ws","sub":"tag","session":"ses_ab450c","ok":true,"dur_ms":584}
+{"ts":"2026-05-08T00:30:29.575244712+02:00","cmd":"ws","sub":"log","session":"ses_ab450c","ok":true,"dur_ms":81}
+{"ts":"2026-05-08T00:30:29.734059132+02:00","cmd":"review","session":"ses_ab450c","ok":true,"dur_ms":144}

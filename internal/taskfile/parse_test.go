@@ -100,6 +100,78 @@ tasks:
 	}
 }
 
+func TestListTasks_YAMLFallbackRichMetadataAndShorthand(t *testing.T) {
+	t.Setenv("PATH", "")
+	path := writeTaskfile(t, `version: '3'
+tasks:
+  build: go build ./...
+  test:
+    aliases: [t]
+    desc: Run tests
+    summary: Runs the full Go test suite
+    deps:
+      - build
+      - task: lint
+    cmd: go test ./...
+    sources: ['**/*.go']
+    generates: [coverage.out]
+    status:
+      - test -f coverage.out
+    preconditions:
+      - sh: test -f go.mod
+    platforms: [linux, darwin]
+    prompt: Run tests now?
+    dir: ./backend
+    label: backend tests
+    watch: true
+`)
+	tasks, err := taskfile.ListTasks(path)
+	if err != nil {
+		t.Fatalf("ListTasks: %v", err)
+	}
+
+	byName := make(map[string]taskfile.Task)
+	for _, tk := range tasks {
+		byName[tk.Name] = tk
+	}
+
+	if _, ok := byName["build"]; !ok {
+		t.Fatal("shorthand scalar task not listed")
+	}
+	testTask := byName["test"]
+	if testTask.Summary != "Runs the full Go test suite" {
+		t.Fatalf("summary = %q", testTask.Summary)
+	}
+	assertStrings(t, testTask.Aliases, []string{"t"})
+	assertStrings(t, testTask.Deps, []string{"build", "lint"})
+	assertStrings(t, testTask.Sources, []string{"**/*.go"})
+	assertStrings(t, testTask.Generates, []string{"coverage.out"})
+	assertStrings(t, testTask.Status, []string{"test -f coverage.out"})
+	assertStrings(t, testTask.Platforms, []string{"linux", "darwin"})
+	if testTask.Prompt != "Run tests now?" || testTask.Dir != "./backend" || testTask.Label != "backend tests" || !testTask.Watch {
+		t.Fatalf("unexpected rich metadata: %#v", testTask)
+	}
+}
+
+func TestListTasks_ListAllIncludesInternalInYAMLFallback(t *testing.T) {
+	t.Setenv("PATH", "")
+	path := writeTaskfile(t, `version: '3'
+tasks:
+  public:
+    desc: Visible
+  _hidden:
+    internal: true
+    desc: Hidden
+`)
+	tasks, err := taskfile.ListTasksWithOptions(path, taskfile.ListOptions{All: true})
+	if err != nil {
+		t.Fatalf("ListTasksWithOptions: %v", err)
+	}
+	if len(tasks) != 2 {
+		t.Fatalf("expected 2 tasks, got %d", len(tasks))
+	}
+}
+
 func TestListTasks_RequiresVarsEnrich(t *testing.T) {
 	path := writeTaskfile(t, `version: '3'
 tasks:
@@ -112,6 +184,7 @@ tasks:
             - dev
             - staging
             - prod
+            - 1
         - REGION
 `)
 	tasks, err := taskfile.ListTasks(path)
@@ -132,8 +205,8 @@ tasks:
 		byName[v.Name] = v
 	}
 
-	if len(byName["ENV"].Enum) != 3 {
-		t.Errorf("ENV enum = %v, want [dev staging prod]", byName["ENV"].Enum)
+	if len(byName["ENV"].Enum) != 4 {
+		t.Errorf("ENV enum = %v, want [dev staging prod 1]", byName["ENV"].Enum)
 	}
 	if len(byName["REGION"].Enum) != 0 {
 		t.Errorf("REGION should have no enum, got %v", byName["REGION"].Enum)

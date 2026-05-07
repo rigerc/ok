@@ -13,11 +13,31 @@ import (
 
 // Task is a Taskfile task visible to the user.
 type Task struct {
-	Name    string     `json:"name"`
-	Desc    string     `json:"desc"`
-	Aliases []string   `json:"aliases,omitempty"`
-	Vars    []TaskVar  `json:"vars,omitempty"`
-	Hooks   *TaskHooks `json:"hooks,omitempty"`
+	Name          string        `json:"name"`
+	Desc          string        `json:"desc"`
+	Summary       string        `json:"summary,omitempty"`
+	Aliases       []string      `json:"aliases,omitempty"`
+	UpToDate      *bool         `json:"up_to_date,omitempty"`
+	Location      *TaskLocation `json:"location,omitempty"`
+	Deps          []string      `json:"deps,omitempty"`
+	Sources       []string      `json:"sources,omitempty"`
+	Generates     []string      `json:"generates,omitempty"`
+	Status        []string      `json:"status,omitempty"`
+	Preconditions []string      `json:"preconditions,omitempty"`
+	Platforms     []string      `json:"platforms,omitempty"`
+	Prompt        string        `json:"prompt,omitempty"`
+	Dir           string        `json:"dir,omitempty"`
+	Label         string        `json:"label,omitempty"`
+	Watch         bool          `json:"watch,omitempty"`
+	Vars          []TaskVar     `json:"vars,omitempty"`
+	Hooks         *TaskHooks    `json:"hooks,omitempty"`
+}
+
+// TaskLocation points at a task definition in a Taskfile.
+type TaskLocation struct {
+	Line     int    `json:"line,omitempty"`
+	Column   int    `json:"column,omitempty"`
+	Taskfile string `json:"taskfile,omitempty"`
 }
 
 // TaskVar is a required variable declared on a task.
@@ -81,10 +101,13 @@ type taskListJSON struct {
 }
 
 type taskItemJSON struct {
-	Name    string   `json:"name"`
-	TaskID  string   `json:"task"`
-	Desc    string   `json:"desc"`
-	Aliases []string `json:"aliases"`
+	Name     string        `json:"name"`
+	TaskID   string        `json:"task"`
+	Desc     string        `json:"desc"`
+	Summary  string        `json:"summary"`
+	UpToDate *bool         `json:"up_to_date"`
+	Location *TaskLocation `json:"location"`
+	Aliases  []string      `json:"aliases"`
 }
 
 func listFromBinary(path string, opts ListOptions) ([]Task, error) {
@@ -123,7 +146,14 @@ func listFromBinary(path string, opts ListOptions) ([]Task, error) {
 		if id == "" {
 			id = t.Name
 		}
-		tasks[i] = Task{Name: id, Desc: t.Desc, Aliases: t.Aliases}
+		tasks[i] = Task{
+			Name:     id,
+			Desc:     t.Desc,
+			Summary:  t.Summary,
+			Aliases:  t.Aliases,
+			UpToDate: t.UpToDate,
+			Location: t.Location,
+		}
 	}
 	return tasks, nil
 }
@@ -135,11 +165,51 @@ type taskfileDump struct {
 }
 
 type taskDefRaw struct {
-	Desc     string      `yaml:"desc"`
-	Internal bool        `yaml:"internal"`
-	Deps     []any       `yaml:"deps"`
-	Cmds     []any       `yaml:"cmds"`
-	Requires requiresRaw `yaml:"requires"`
+	Desc          string      `yaml:"desc"`
+	Summary       string      `yaml:"summary"`
+	Aliases       []string    `yaml:"aliases"`
+	Internal      bool        `yaml:"internal"`
+	Deps          []any       `yaml:"deps"`
+	Cmd           any         `yaml:"cmd"`
+	Cmds          []any       `yaml:"cmds"`
+	Sources       []any       `yaml:"sources"`
+	Generates     []any       `yaml:"generates"`
+	Status        []any       `yaml:"status"`
+	Preconditions []any       `yaml:"preconditions"`
+	Platforms     []string    `yaml:"platforms"`
+	Prompt        string      `yaml:"prompt"`
+	Dir           string      `yaml:"dir"`
+	Label         string      `yaml:"label"`
+	Watch         bool        `yaml:"watch"`
+	Requires      requiresRaw `yaml:"requires"`
+}
+
+func (d *taskDefRaw) UnmarshalYAML(value *yaml.Node) error {
+	switch value.Kind {
+	case yaml.ScalarNode:
+		d.Cmds = []any{value.Value}
+		return nil
+	case yaml.SequenceNode:
+		var cmds []any
+		if err := value.Decode(&cmds); err != nil {
+			return err
+		}
+		d.Cmds = cmds
+		return nil
+	case yaml.MappingNode:
+		type plain taskDefRaw
+		var decoded plain
+		if err := value.Decode(&decoded); err != nil {
+			return err
+		}
+		*d = taskDefRaw(decoded)
+		if d.Cmd != nil && len(d.Cmds) == 0 {
+			d.Cmds = []any{d.Cmd}
+		}
+		return nil
+	default:
+		return nil
+	}
 }
 
 type requiresRaw struct {
@@ -163,7 +233,7 @@ func listFromYAML(path string, opts ListOptions) ([]Task, error) {
 		if def.Internal && !opts.All {
 			continue
 		}
-		tasks = append(tasks, Task{Name: name, Desc: def.Desc})
+		tasks = append(tasks, taskFromRaw(name, def))
 	}
 	if opts.Sort != "none" {
 		sort.Slice(tasks, func(i, j int) bool {
@@ -171,6 +241,46 @@ func listFromYAML(path string, opts ListOptions) ([]Task, error) {
 		})
 	}
 	return tasks, nil
+}
+
+func taskFromRaw(name string, def taskDefRaw) Task {
+	return Task{
+		Name:          name,
+		Desc:          def.Desc,
+		Summary:       def.Summary,
+		Aliases:       def.Aliases,
+		Deps:          stringsFromAny(def.Deps),
+		Sources:       stringsFromAny(def.Sources),
+		Generates:     stringsFromAny(def.Generates),
+		Status:        stringsFromAny(def.Status),
+		Preconditions: stringsFromAny(def.Preconditions),
+		Platforms:     def.Platforms,
+		Prompt:        def.Prompt,
+		Dir:           def.Dir,
+		Label:         def.Label,
+		Watch:         def.Watch,
+	}
+}
+
+func stringsFromAny(values []any) []string {
+	result := []string{}
+	for _, value := range values {
+		switch v := value.(type) {
+		case string:
+			if v != "" {
+				result = append(result, v)
+			}
+		case map[string]any:
+			if task, ok := v["task"].(string); ok && task != "" {
+				result = append(result, task)
+				continue
+			}
+			if cmd, ok := v["cmd"].(string); ok && cmd != "" {
+				result = append(result, cmd)
+			}
+		}
+	}
+	return result
 }
 
 // --- YAML enrichment (vars + hooks) ---
@@ -201,6 +311,8 @@ func enrichFromYAML(tasks []Task, path string) error {
 		if !ok {
 			continue
 		}
+
+		enrichTaskFromRaw(t, def)
 
 		// Enrich requires.vars.
 		for _, raw := range def.Requires.Vars {
@@ -241,6 +353,48 @@ func enrichFromYAML(tasks []Task, path string) error {
 
 // extractAppVar walks a task's cmds looking for a `task: _run` invocation
 // and returns the value of its APP variable, or "" if not found.
+func enrichTaskFromRaw(t *Task, def taskDefRaw) {
+	if t.Desc == "" {
+		t.Desc = def.Desc
+	}
+	if t.Summary == "" {
+		t.Summary = def.Summary
+	}
+	if len(t.Aliases) == 0 {
+		t.Aliases = def.Aliases
+	}
+	if len(t.Deps) == 0 {
+		t.Deps = stringsFromAny(def.Deps)
+	}
+	if len(t.Sources) == 0 {
+		t.Sources = stringsFromAny(def.Sources)
+	}
+	if len(t.Generates) == 0 {
+		t.Generates = stringsFromAny(def.Generates)
+	}
+	if len(t.Status) == 0 {
+		t.Status = stringsFromAny(def.Status)
+	}
+	if len(t.Preconditions) == 0 {
+		t.Preconditions = stringsFromAny(def.Preconditions)
+	}
+	if len(t.Platforms) == 0 {
+		t.Platforms = def.Platforms
+	}
+	if t.Prompt == "" {
+		t.Prompt = def.Prompt
+	}
+	if t.Dir == "" {
+		t.Dir = def.Dir
+	}
+	if t.Label == "" {
+		t.Label = def.Label
+	}
+	if !t.Watch {
+		t.Watch = def.Watch
+	}
+}
+
 func extractAppVar(cmds []any) string {
 	for _, c := range cmds {
 		m, ok := c.(map[string]any)
@@ -299,9 +453,7 @@ func parseTaskVar(raw any) (TaskVar, bool) {
 		tv := TaskVar{Name: name}
 		if enums, ok := v["enum"].([]any); ok {
 			for _, e := range enums {
-				if s, ok := e.(string); ok {
-					tv.Enum = append(tv.Enum, s)
-				}
+				tv.Enum = append(tv.Enum, fmt.Sprint(e))
 			}
 		}
 		return tv, true
