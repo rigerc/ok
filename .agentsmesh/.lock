@@ -1,0 +1,69 @@
+# Auto-generated. DO NOT EDIT MANUALLY.
+# Tracks the state of all config files for team conflict resolution.
+
+generated_at: 2026-05-07T18:58:58.871Z
+generated_by: bond
+lib_version: 0.11.0
+checksums:
+  agents/_example.md: sha256:335780c653c0deb6db2971d8a9e2a25beca8ab467442ca7c0be70e48ad6d543c
+  commands/_example.md: sha256:8eb175f909f6acc109f5b4c47286393b945422f0c256bfde8af2d536d600577e
+  commands/init-rules.md: sha256:fba9acebc06918fd490934ff34a20fac72f85737a2251825b4a3b5a45049885e
+  commands/plan-task.md: sha256:21371cda530b80fc9cd8017be6926bbcf41692d73a1591f2a9dbbc5341e64bd8
+  hooks.yaml: sha256:e6172228d1a35367871a5be05ada33e5c7e07a9f6ecae4108fedaaec1989be1a
+  ignore: sha256:b71641360cf120445e4b90844b4130053c68d55ead2cf7164f63c7208c1bcc02
+  permissions.yaml: sha256:928e45ce5b43ca076ba2ad8d2884a676fa244d47dc85a801f0acb92c2f1fab13
+  rules/_example.md: sha256:3aed4a8359f650ceed854ce037489ba60bfaf245f46df11b164e9d6dd5f29b42
+  rules/_root.md: sha256:d20b1f94a0cb5f2ad5a58bc2c06df2740fb35db5cff02f508d61f3991b524f17
+  rules/common.md: sha256:c781f3bdbb8a11339a044bf604901a2e6fd55c69f25a6aa0b6b507c219bbd0ac
+  skills/agentsmesh/SKILL.md: sha256:cf3181726e7bfbf7c579ee2cb1337e7a66a207f79cda7dad98c1c71035026183
+  skills/agentsmesh/references/canonical-features.md: sha256:4600cd904b5a59f4cdc414690016bd7953efc61053cd35b32b7ab9907b873cf3
+  skills/agentsmesh/references/configuration.md: sha256:2686b7497f02406cf19f6fbb4ba57853cce27998d9020e04f9d4b55bc97630f8
+  skills/agentsmesh/references/targets.md: sha256:eaf64330d2f1c4dc0ae96c118f2f859171349baec10b3ca7b512d32c30f205e8
+  skills/copier/README.md: sha256:33333b97bdc551c09b8493066e2db6a79804373b1f626626ca3605859e117e7e
+  skills/copier/SKILL.md: sha256:2c036dd73dd224abdcdac6bd964ade71855fc322fbe94f4d50262e4f06fcdb01
+  skills/copier/references/advanced-patterns.md: sha256:68f94ccb2f4b12e05a1991576d804376011f41b25aa3284ff327b582c04d5693
+  skills/grill-me/SKILL.md: sha256:2630167f799732d4b3bb873b87729215359b79112f936594bf8286cbace21030
+  skills/grill-with-docs/ADR-FORMAT.md: sha256:f1f36cd3f8d3b6474ddd5855da4e233bfc4ae1a1c5024909ccf11871819a41b2
+  skills/grill-with-docs/CONTEXT-FORMAT.md: sha256:8f6baaa3b1c91644bd7c600196b1aee781d5f525c7c345db8cdfbfb368329a05
+  skills/grill-with-docs/SKILL.md: sha256:ffbaae51d42d4cda8e7997f171ee0a519e0a255e9449a954bf79222c37ea6f48
+  skills/improve-codebase-architecture/DEEPENING.md: sha256:d6ec33fb6bf127d874b9c57546bfec7a4c8a6058f246e781758dc06ddffad889
+  skills/improve-codebase-architecture/INTERFACE-DESIGN.md: sha256:5d424e9fc94bae75a0932c66a8295b830aba8015eedd8142b59842c4e75cfd19
+  skills/improve-codebase-architecture/LANGUAGE.md: sha256:6feca2140439c54a774749e8367f18350899ff69c777144ed2248cd4407949fa
+  skills/improve-codebase-architecture/SKILL.md: sha256:27632c358fccc006e8c81161f1a38da2b89c9e875edc137bb0e84ec8e5d63e99
+  skills/justfile-expert/REFERENCE.md: sha256:7a9f36afc32ccb768e524e95da3b4d375e953431df4bb28b82f45380b68c0c1d
+  skills/justfile-expert/SKILL.md: sha256:3cda12fe6aa438a37e35d8547ea98907ac723db7b3f7f488173fb0282b295d7d
+  skills/repo-copier/.vscode/settings.json: sha256:49de07a66e9339bb6bdde43ab607a3270d2267aaa858d5cf23924c777527cc6a
+  skills/repo-copier/LICENSE: sha256:dad702a20fb01383b7ca8f55c89c454356c9ea1615186e12ec553a2ccf18808b
+  skills/repo-copier/Makefile: sha256:87851e93e1f4eed7126ceaecc432f6dab1ff6a5db4295d723e7f2e906168a08e
+  skills/repo-copier/README.md: sha256:53b9e513cc8c935cbcb5e09b1aca1d565468182715064a50646a7fcad514dd30
+  skills/repo-copier/SKILL.md: sha256:2faf7ccc8b91bd4c699ae9243942a1b3ecafce3f1b5f8390344faca0ba9fb9fa
+  skills/repo-copier/VERSION: sha256:9fd28642d3aca191e5c7fc2383cfd6fabb2aac8743f029dabb8989ac584e31bc
+  skills/repo-copier/evals/evals.json: sha256:e55928dc8d6520b50e34051212568e5f36348b6602f0ed9f2218b0c6fce924d1
+  skills/repo-copier/reference/configuring.md: sha256:2ebe76b226ac309f40b9006f4f9ee09ba6d1b60ac546eec994bbe91595184038
+  skills/repo-copier/reference/creating.md: sha256:566e9c4e6dc0708a941f4c47fe0c9bc75e9b55956c61019541dd63deed7dc29e
+  skills/repo-copier/reference/faq.md: sha256:d406f2b4ac498613ede9c03cddd813c243138eaad59927d0eb46d440497d1dd0
+  skills/repo-copier/reference/generating.md: sha256:48f5a24d11041f4684cec713f8bf177dc668c3095cacd4cdd0116b5a70a84573
+  skills/repo-copier/reference/settings-reference.md: sha256:3205b25d9989002aeb9ce1211a0d1ce9eb698bfe50bcb6d9cbf4df82a81d40df
+  skills/repo-copier/reference/updating.md: sha256:7d5b6432c7ddd9fa2e0a23ac4a0fc80064f607097cad3accfe5cf0aa7fe75e72
+  skills/repo-copier/reference/user-settings.md: sha256:34ca05b7c3d05e983683f310e338cbb1381965e451bb579c98695ef6c45d83c0
+  skills/repo-copier/vendor/inline: sha256:18603bc023185f08e4b048e90f8ac96ddbe326086dedb8e68f077cc644e4ade2
+  skills/repo-copier/vendor/semver: sha256:852e330222b30ce24fafba2e6d5a346d77ad0018f5e95e80db371e0237bb4711
+  skills/repo-copier/vendor/set-skill-version: sha256:c18c0d96b10cab92875572c7219166872693dd8788bd644a9846452f7105ddc0
+  skills/setup-matt-pocock-skills/SKILL.md: sha256:09727b702798331511897c9580fee8d0e617e3b09b6c8c912f980a9df0c4d248
+  skills/setup-matt-pocock-skills/domain.md: sha256:a8cc3d1c11c9cdea455f39c4090cf61ac273f2474dd6f229ab0c2b9b1deec759
+  skills/setup-matt-pocock-skills/issue-tracker-github.md: sha256:f0e138631d1fc8aedc9e05d25bc688b97679f81eae7a7c760dd35e0790568370
+  skills/setup-matt-pocock-skills/issue-tracker-gitlab.md: sha256:94c574647c4755f2a807742f5e78e7cef586c100266d54501d0e55445c1b1807
+  skills/setup-matt-pocock-skills/issue-tracker-local.md: sha256:b29119c514b99c5d01527215581a09425be941fe186f359a5685042b9b77485b
+  skills/setup-matt-pocock-skills/triage-labels.md: sha256:4f53c9b40ce2651e3611aa090eaedbd6dbc9b71ef8c5f7e65eac0d8263190d0d
+  skills/td-task-management/SKILL.md: sha256:a6788f4385c3ceb0595bd00cfc6d20c44a29dc1fadb1d5150dc2abee3e646e80
+  skills/td-task-management/references/ai_agent_workflows.md: sha256:bfe8322a60485d56bb11c7db5a4b85d89169f4b6aaf514997b385d2fa64f87bc
+  skills/td-task-management/references/quick_reference.md: sha256:8916442063a800b49a324f591429b99689d31c89a7b2a1e83577153b8a474af1
+  skills/to-issues/SKILL.md: sha256:50231595e1818761e3e8152a709ad72b26c0894fdd95835317c958e6b70b0e0e
+  skills/to-prd/SKILL.md: sha256:6976a08ad34a4f547243f149ec52079e2e644e9fc8e149e291bab057a129c614
+  skills/triage/AGENT-BRIEF.md: sha256:1c71c747aa97d938f75ec7a4b8fe87451763b38a3ce6348acf2b222e5819b2e5
+  skills/triage/OUT-OF-SCOPE.md: sha256:8ed8cf27833444060c81b3961a83c0e3d8e6cf2fcb2ddf6f8b07c6655cbb0d85
+  skills/triage/SKILL.md: sha256:6f24412ba1b8015808b96f3fefcc36e67e50c0369bd5bbe11a99f8e8c36aadac
+  skills/write-a-skill/SKILL.md: sha256:c63c3474313be92bb02f5dd223484529704746ccefa6209cab684c3a034dab1e
+  skills/zoom-out/SKILL.md: sha256:11589abc218301617b184114a2bc3a9e494198638988629d4013d501d302a49c
+extends: {}
+packs: {}

@@ -1,0 +1,23 @@
+{
+  "project": {
+    "name": "ok",
+    "path": "/mnt/extra-ssd/dev/projects/ok",
+    "description": "Just interactive picker",
+    "status": "active",
+    "createdAt": "2026-05-07T18:58:58Z",
+    "license": "MIT",
+    "tech": {},
+    "tags": [],
+    "todos": true,
+    "begin": false,
+    "scaffold": {
+      "exec": [
+        "td init | echo N",
+        "npx -y skills@latest add marcus/td@td-task-management -p -y",
+        "npx -y skills@latest add mattpocock/skills -p -y --skill grill-me grill-with-docs improve-codebase-architecture setup-matt-pocock-skills to-issues to-prd triage write-a-skill zoom-out",
+        "agentsmesh import --from codex-cli",
+        "agentsmesh generate"
+      ]
+    }
+  }
+}
