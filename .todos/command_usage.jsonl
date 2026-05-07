@@ -130,3 +130,5 @@
 {"ts":"2026-05-08T00:38:17.389078977+02:00","cmd":"ws","sub":"tag","session":"ses_ab450c","ok":true,"dur_ms":530}
 {"ts":"2026-05-08T00:39:08.594848715+02:00","cmd":"ws","sub":"log","session":"ses_ab450c","ok":true,"dur_ms":80}
 {"ts":"2026-05-08T00:39:08.743754663+02:00","cmd":"review","session":"ses_ab450c","ok":true,"dur_ms":129}
+{"ts":"2026-05-08T00:39:18.513048316+02:00","cmd":"ws","sub":"handoff","flags":{"done":"[Test/architecture work committed in 8f5612d]","remaining":"[Full App command factory refactor is documented but not implemented as a code refactor.]","review":"true"},"session":"ses_ab450c","ok":true,"dur_ms":476}
+{"ts":"2026-05-08T01:08:31.316656322+02:00","cmd":"list","flags":{"status":"[in_progress,in_review]"},"session":"ses_ab450c","ok":true,"dur_ms":8}
