@@ -3,6 +3,7 @@ package cmd
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 
 	"github.com/rigerc/ok/internal/taskfile"
 	"github.com/spf13/cobra"
@@ -38,21 +39,29 @@ var listCmd = &cobra.Command{
 			return enc.Encode(tasks)
 		}
 
-		maxLen := 0
-		for _, t := range tasks {
-			if len(t.Name) > maxLen {
-				maxLen = len(t.Name)
-			}
-		}
-		for _, t := range tasks {
-			if t.Desc != "" {
-				fmt.Fprintf(cmd.OutOrStdout(), "%-*s  %s\n", maxLen, t.Name, t.Desc)
-			} else {
-				fmt.Fprintf(cmd.OutOrStdout(), "%s\n", t.Name)
-			}
-		}
-		return nil
+		return renderTaskList(cmd.OutOrStdout(), tasks)
 	},
+}
+
+func renderTaskList(w io.Writer, tasks []taskfile.Task) error {
+	maxLen := 0
+	for _, t := range tasks {
+		if len(t.Name) > maxLen {
+			maxLen = len(t.Name)
+		}
+	}
+	for _, t := range tasks {
+		if t.Desc != "" {
+			if _, err := fmt.Fprintf(w, "%-*s  %s\n", maxLen, t.Name, t.Desc); err != nil {
+				return err
+			}
+			continue
+		}
+		if _, err := fmt.Fprintf(w, "%s\n", t.Name); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func init() {

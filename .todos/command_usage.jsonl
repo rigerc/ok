@@ -125,3 +125,8 @@
 {"ts":"2026-05-08T00:33:50.82562901+02:00","cmd":"ws","sub":"tag","session":"ses_ab450c","ok":true,"dur_ms":486}
 {"ts":"2026-05-08T00:38:00.460549131+02:00","cmd":"ws","sub":"log","session":"ses_ab450c","ok":true,"dur_ms":76}
 {"ts":"2026-05-08T00:38:00.614653495+02:00","cmd":"review","session":"ses_ab450c","ok":true,"dur_ms":146}
+{"ts":"2026-05-08T00:38:09.765794703+02:00","cmd":"ws","sub":"handoff","flags":{"decision":"[Templated APP values are warned as unsupported for static hook enrichment rather than guessed.]","done":"[Hook convention formalization committed in 51a8e74]","review":"true"},"session":"ses_ab450c","ok":true,"dur_ms":410}
+{"ts":"2026-05-08T00:38:17.141680773+02:00","cmd":"ws","sub":"start","session":"ses_ab450c","ok":true,"dur_ms":137}
+{"ts":"2026-05-08T00:38:17.389078977+02:00","cmd":"ws","sub":"tag","session":"ses_ab450c","ok":true,"dur_ms":530}
+{"ts":"2026-05-08T00:39:08.594848715+02:00","cmd":"ws","sub":"log","session":"ses_ab450c","ok":true,"dur_ms":80}
+{"ts":"2026-05-08T00:39:08.743754663+02:00","cmd":"review","session":"ses_ab450c","ok":true,"dur_ms":129}
