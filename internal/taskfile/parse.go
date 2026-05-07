@@ -38,6 +38,14 @@ type TaskHooks struct {
 	AppPost []string `json:"app_post,omitempty"`
 }
 
+// ListOptions controls how task metadata is listed.
+type ListOptions struct {
+	All    bool
+	Sort   string
+	Dir    string
+	Global bool
+}
+
 // ListTasks returns all public tasks from the Taskfile at path.
 //
 // Strategy:
@@ -46,15 +54,22 @@ type TaskHooks struct {
 //  2. Parse the YAML directly to enrich each task with requires.vars and hooks.
 //  3. Fall back to pure-YAML list when the task binary is unavailable.
 func ListTasks(path string) ([]Task, error) {
-	tasks, err := listFromBinary(path)
+	return ListTasksWithOptions(path, ListOptions{})
+}
+
+// ListTasksWithOptions returns tasks using Task listing flags when possible.
+func ListTasksWithOptions(path string, opts ListOptions) ([]Task, error) {
+	tasks, err := listFromBinary(path, opts)
 	if err != nil {
-		tasks, err = listFromYAML(path)
+		tasks, err = listFromYAML(path, opts)
 		if err != nil {
 			return nil, err
 		}
 	}
-	if err := enrichFromYAML(tasks, path); err != nil {
-		_ = err // non-fatal — skip enrichment on parse error
+	if path != "" {
+		if err := enrichFromYAML(tasks, path); err != nil {
+			_ = err // non-fatal — skip enrichment on parse error
+		}
 	}
 	return tasks, nil
 }
@@ -72,13 +87,31 @@ type taskItemJSON struct {
 	Aliases []string `json:"aliases"`
 }
 
-func listFromBinary(path string) ([]Task, error) {
+func listFromBinary(path string, opts ListOptions) ([]Task, error) {
 	if _, err := exec.LookPath("task"); err != nil {
 		return nil, err
 	}
-	out, err := exec.Command("task", "-t", path, "--list", "--json").Output()
+	args := []string{}
+	if opts.Dir != "" {
+		args = append(args, "--dir", opts.Dir)
+	}
+	if opts.Global {
+		args = append(args, "--global")
+	} else {
+		args = append(args, "-t", path)
+	}
+	if opts.All {
+		args = append(args, "--list-all")
+	} else {
+		args = append(args, "--list")
+	}
+	if opts.Sort != "" {
+		args = append(args, "--sort", opts.Sort)
+	}
+	args = append(args, "--json")
+	out, err := exec.Command("task", args...).Output()
 	if err != nil {
-		return nil, fmt.Errorf("task --list --json: %w", err)
+		return nil, fmt.Errorf("task %s: %w", strings.Join(args, " "), err)
 	}
 	var list taskListJSON
 	if err := json.Unmarshal(out, &list); err != nil {
@@ -113,7 +146,10 @@ type requiresRaw struct {
 	Vars []any `yaml:"vars"`
 }
 
-func listFromYAML(path string) ([]Task, error) {
+func listFromYAML(path string, opts ListOptions) ([]Task, error) {
+	if path == "" {
+		return nil, fmt.Errorf("Taskfile path required for YAML fallback")
+	}
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
@@ -124,14 +160,16 @@ func listFromYAML(path string) ([]Task, error) {
 	}
 	tasks := make([]Task, 0, len(dump.Tasks))
 	for name, def := range dump.Tasks {
-		if def.Internal {
+		if def.Internal && !opts.All {
 			continue
 		}
 		tasks = append(tasks, Task{Name: name, Desc: def.Desc})
 	}
-	sort.Slice(tasks, func(i, j int) bool {
-		return tasks[i].Name < tasks[j].Name
-	})
+	if opts.Sort != "none" {
+		sort.Slice(tasks, func(i, j int) bool {
+			return tasks[i].Name < tasks[j].Name
+		})
+	}
 	return tasks, nil
 }
 

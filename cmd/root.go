@@ -9,8 +9,10 @@ import (
 )
 
 var (
-	taskfileFlag      string // raw -t flag value
-	taskfilePath      string // resolved Taskfile path
+	taskfileFlag         string // raw -t flag value
+	taskfileDirFlag      string // raw -d flag value
+	globalTaskfileFlag   bool
+	taskfilePath         string // resolved Taskfile path
 	exampleTaskfileBytes []byte
 )
 
@@ -27,14 +29,28 @@ var rootCmd = &cobra.Command{
 
 func init() {
 	rootCmd.PersistentFlags().StringVarP(&taskfileFlag, "taskfile", "t", "", "path to Taskfile (default: auto-discover)")
+	rootCmd.PersistentFlags().StringVarP(&taskfileDirFlag, "dir", "d", "", "directory where Task should look for Taskfiles")
+	rootCmd.PersistentFlags().BoolVarP(&globalTaskfileFlag, "global", "g", false, "use $HOME/Taskfile.{yml,yaml}")
+	addRunFlags(rootCmd)
 
-	rootCmd.PersistentPreRunE = func(_ *cobra.Command, _ []string) error {
-		if path, err := taskfile.Discover(taskfileFlag); err == nil {
-			taskfilePath = path
+	rootCmd.PersistentPreRunE = func(cmd *cobra.Command, _ []string) error {
+		if cmd == genExampleCmd {
+			return nil
 		}
-		return nil // each subcommand decides how to handle a missing Taskfile
+
+		path, err := taskfile.DiscoverWithOptions(taskfile.DiscoverOptions{
+			Override: taskfileFlag,
+			Dir:      taskfileDirFlag,
+			Global:   globalTaskfileFlag,
+		})
+		if err != nil {
+			return err
+		}
+		taskfilePath = path
+		return nil
 	}
 
+	addRunFlags(runCmd)
 	rootCmd.AddCommand(runCmd, listCmd, genExampleCmd)
 }
 

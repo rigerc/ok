@@ -16,10 +16,46 @@ import (
 	"github.com/spf13/cobra"
 )
 
+var (
+	runDry         bool
+	runForce       bool
+	runWatch       bool
+	runInterval    string
+	runParallel    bool
+	runConcurrency int
+	runFailfast    bool
+	runOutput      string
+	runColor       string
+	runYes         bool
+	runInteractive bool
+	runVerbose     bool
+	runSilent      bool
+	runStatus      bool
+	runSummary     bool
+)
+
 var runCmd = &cobra.Command{
 	Use:   "run",
 	Short: "Pick and run a task interactively",
 	RunE:  executeRun,
+}
+
+func addRunFlags(cmd *cobra.Command) {
+	cmd.Flags().BoolVar(&runDry, "dry", false, "compile and print tasks without executing them")
+	cmd.Flags().BoolVarP(&runForce, "force", "f", false, "force execution even when task is up-to-date")
+	cmd.Flags().BoolVarP(&runWatch, "watch", "w", false, "watch task sources and re-run on changes")
+	cmd.Flags().StringVarP(&runInterval, "interval", "i", "", "watch polling interval")
+	cmd.Flags().BoolVarP(&runParallel, "parallel", "p", false, "run tasks in parallel")
+	cmd.Flags().IntVarP(&runConcurrency, "concurrency", "C", 0, "limit concurrent task execution")
+	cmd.Flags().BoolVar(&runFailfast, "failfast", false, "stop immediately when a task fails")
+	cmd.Flags().StringVarP(&runOutput, "output", "o", "", "task output mode")
+	cmd.Flags().StringVar(&runColor, "color", "", "control colored output")
+	cmd.Flags().BoolVarP(&runYes, "yes", "y", false, "assume yes for task prompts")
+	cmd.Flags().BoolVar(&runInteractive, "interactive", false, "enable Task's interactive prompts")
+	cmd.Flags().BoolVarP(&runVerbose, "verbose", "v", false, "enable verbose Task output")
+	cmd.Flags().BoolVarP(&runSilent, "silent", "s", false, "disable command echoing")
+	cmd.Flags().BoolVar(&runStatus, "status", false, "check if the selected task is up-to-date")
+	cmd.Flags().BoolVar(&runSummary, "summary", false, "show summary for the selected task")
 }
 
 // formState is the shared state between the WithFilter Tab interceptor and the
@@ -44,6 +80,28 @@ func (a *runSelectAccessor) Set(value string) {
 	if a.onSet != nil {
 		a.onSet(value)
 	}
+}
+
+type runSelectField struct {
+	*huh.Select[string]
+	state       *formState
+	hooksByName map[string]*taskfile.TaskHooks
+}
+
+func (f *runSelectField) Update(msg tea.Msg) (huh.Model, tea.Cmd) {
+	_, cmd := f.Select.Update(msg)
+	return f, cmd
+}
+
+func (f *runSelectField) KeyBinds() []key.Binding {
+	bindings := f.Select.KeyBinds()
+	if hasDisplayableHooks(f.hooksByName[f.state.Name]) {
+		bindings = append(bindings, key.NewBinding(
+			key.WithKeys("tab"),
+			key.WithHelp("tab", "toggle hooks"),
+		))
+	}
+	return bindings
 }
 
 // expandMsg is a sentinel returned by the Tab filter. It is not a KeyPressMsg,
@@ -125,7 +183,12 @@ func executeRun(_ *cobra.Command, _ []string) error {
 	accessor.onSet = func(name string) {
 		setLayoutHeight(name, state.Expanded)
 	}
-	group = huh.NewGroup(picker, hooksNote)
+	pickerField := &runSelectField{
+		Select:      picker,
+		state:       state,
+		hooksByName: hooksByName,
+	}
+	group = huh.NewGroup(pickerField, hooksNote)
 	setLayoutHeight(state.Name, state.Expanded)
 
 	form := huh.NewForm(group).
@@ -201,9 +264,73 @@ func executeRun(_ *cobra.Command, _ []string) error {
 		}
 	}
 
-	argv := []string{"task", "-t", taskfilePath, selected.Name}
+	argv := []string{"task"}
+	argv = append(argv, taskLocationArgs()...)
+	argv = append(argv, taskRunArgs()...)
+	argv = append(argv, selected.Name)
 	argv = append(argv, varArgs...)
 	return syscall.Exec(taskBin, argv, os.Environ())
+}
+
+func taskLocationArgs() []string {
+	args := []string{}
+	if taskfileDirFlag != "" {
+		args = append(args, "--dir", taskfileDirFlag)
+	}
+	if globalTaskfileFlag {
+		return append(args, "--global")
+	}
+	return append(args, "-t", taskfilePath)
+}
+
+func taskRunArgs() []string {
+	args := []string{}
+	if runDry {
+		args = append(args, "--dry")
+	}
+	if runForce {
+		args = append(args, "--force")
+	}
+	if runWatch {
+		args = append(args, "--watch")
+	}
+	if runInterval != "" {
+		args = append(args, "--interval", runInterval)
+	}
+	if runParallel {
+		args = append(args, "--parallel")
+	}
+	if runConcurrency > 0 {
+		args = append(args, "--concurrency", fmt.Sprint(runConcurrency))
+	}
+	if runFailfast {
+		args = append(args, "--failfast")
+	}
+	if runOutput != "" {
+		args = append(args, "--output", runOutput)
+	}
+	if runColor != "" {
+		args = append(args, "--color", runColor)
+	}
+	if runYes {
+		args = append(args, "--yes")
+	}
+	if runInteractive {
+		args = append(args, "--interactive")
+	}
+	if runVerbose {
+		args = append(args, "--verbose")
+	}
+	if runSilent {
+		args = append(args, "--silent")
+	}
+	if runStatus {
+		args = append(args, "--status")
+	}
+	if runSummary {
+		args = append(args, "--summary")
+	}
+	return args
 }
 
 // --- hook note formatting ---
@@ -211,7 +338,6 @@ func executeRun(_ *cobra.Command, _ []string) error {
 var (
 	hookTierStyle  = lipgloss.NewStyle().Bold(true)
 	hookCmdStyle   = lipgloss.NewStyle().Faint(true).PaddingLeft(2)
-	hookHintStyle  = lipgloss.NewStyle().Faint(true).Italic(true)
 	hookBadgeStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("4"))
 	hookSepStyle   = lipgloss.NewStyle().Faint(true)
 )
@@ -243,6 +369,9 @@ func formatHooksNote(hooks *taskfile.TaskHooks, expanded bool) string {
 }
 
 func hasDisplayableHooks(h *taskfile.TaskHooks) bool {
+	if h == nil {
+		return false
+	}
 	return len(h.GlobalPre) > 0 || len(h.GlobalPost) > 0 || len(h.AppPre) > 0 || len(h.AppPost) > 0
 }
 
@@ -279,7 +408,7 @@ func formatHooksSummary(h *taskfile.TaskHooks) string {
 	if len(parts) == 0 {
 		return ""
 	}
-	return strings.Join(parts, sep) + "  " + hookHintStyle.Render("[tab] expand")
+	return strings.Join(parts, sep)
 }
 
 func formatHooksDetails(h *taskfile.TaskHooks) string {
@@ -307,8 +436,7 @@ func formatHooksDetails(h *taskfile.TaskHooks) string {
 		writeTier("_"+h.AppName+":post", h.AppPost)
 	}
 
-	hint := hookHintStyle.Render("[tab] collapse")
-	return strings.TrimRight(sb.String(), "\n") + "\n" + hint
+	return strings.TrimRight(sb.String(), "\n")
 }
 
 func OkTheme(isDark bool) *huh.Styles {

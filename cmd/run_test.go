@@ -17,6 +17,149 @@ func TestFormatHooksNoteIgnoresEmptyHooks(t *testing.T) {
 	}
 }
 
+func TestHasDisplayableHooksHandlesNil(t *testing.T) {
+	if hasDisplayableHooks(nil) {
+		t.Fatal("nil hooks should not be displayable")
+	}
+}
+
+func TestTaskLocationArgsUsesDirAndTaskfile(t *testing.T) {
+	resetRunFlagState(t)
+
+	taskfileDirFlag = "backend"
+	taskfilePath = "/repo/backend/Taskfile.yml"
+
+	got := taskLocationArgs()
+	want := []string{"--dir", "backend", "-t", "/repo/backend/Taskfile.yml"}
+	assertStringSlice(t, got, want)
+}
+
+func TestTaskLocationArgsUsesGlobal(t *testing.T) {
+	resetRunFlagState(t)
+
+	globalTaskfileFlag = true
+
+	got := taskLocationArgs()
+	want := []string{"--global"}
+	assertStringSlice(t, got, want)
+}
+
+func TestTaskRunArgsForwardsSelectedFlags(t *testing.T) {
+	resetRunFlagState(t)
+
+	runDry = true
+	runForce = true
+	runWatch = true
+	runInterval = "500ms"
+	runParallel = true
+	runConcurrency = 4
+	runFailfast = true
+	runOutput = "group"
+	runColor = "true"
+	runYes = true
+	runInteractive = true
+	runVerbose = true
+	runSilent = true
+	runStatus = true
+	runSummary = true
+
+	got := taskRunArgs()
+	want := []string{
+		"--dry",
+		"--force",
+		"--watch",
+		"--interval", "500ms",
+		"--parallel",
+		"--concurrency", "4",
+		"--failfast",
+		"--output", "group",
+		"--color", "true",
+		"--yes",
+		"--interactive",
+		"--verbose",
+		"--silent",
+		"--status",
+		"--summary",
+	}
+	assertStringSlice(t, got, want)
+}
+
+func resetRunFlagState(t *testing.T) {
+	t.Helper()
+
+	oldTaskfileDirFlag := taskfileDirFlag
+	oldGlobalTaskfileFlag := globalTaskfileFlag
+	oldTaskfilePath := taskfilePath
+	oldRunDry := runDry
+	oldRunForce := runForce
+	oldRunWatch := runWatch
+	oldRunInterval := runInterval
+	oldRunParallel := runParallel
+	oldRunConcurrency := runConcurrency
+	oldRunFailfast := runFailfast
+	oldRunOutput := runOutput
+	oldRunColor := runColor
+	oldRunYes := runYes
+	oldRunInteractive := runInteractive
+	oldRunVerbose := runVerbose
+	oldRunSilent := runSilent
+	oldRunStatus := runStatus
+	oldRunSummary := runSummary
+
+	taskfileDirFlag = ""
+	globalTaskfileFlag = false
+	taskfilePath = ""
+	runDry = false
+	runForce = false
+	runWatch = false
+	runInterval = ""
+	runParallel = false
+	runConcurrency = 0
+	runFailfast = false
+	runOutput = ""
+	runColor = ""
+	runYes = false
+	runInteractive = false
+	runVerbose = false
+	runSilent = false
+	runStatus = false
+	runSummary = false
+
+	t.Cleanup(func() {
+		taskfileDirFlag = oldTaskfileDirFlag
+		globalTaskfileFlag = oldGlobalTaskfileFlag
+		taskfilePath = oldTaskfilePath
+		runDry = oldRunDry
+		runForce = oldRunForce
+		runWatch = oldRunWatch
+		runInterval = oldRunInterval
+		runParallel = oldRunParallel
+		runConcurrency = oldRunConcurrency
+		runFailfast = oldRunFailfast
+		runOutput = oldRunOutput
+		runColor = oldRunColor
+		runYes = oldRunYes
+		runInteractive = oldRunInteractive
+		runVerbose = oldRunVerbose
+		runSilent = oldRunSilent
+		runStatus = oldRunStatus
+		runSummary = oldRunSummary
+	})
+}
+
+func assertStringSlice(t *testing.T, got, want []string) {
+	t.Helper()
+
+	if len(got) != len(want) {
+		t.Fatalf("got %#v, want %#v", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("got %#v, want %#v", got, want)
+		}
+	}
+}
+
 func TestRunNoteHeightExpandsForHookDetails(t *testing.T) {
 	hooks := &taskfile.TaskHooks{
 		AppName: "demo",
@@ -26,11 +169,14 @@ func TestRunNoteHeightExpandsForHookDetails(t *testing.T) {
 
 	summary := formatHooksNote(hooks, false)
 	details := formatHooksNote(hooks, true)
-	if !strings.Contains(summary, "[tab] expand") {
-		t.Fatalf("summary = %q, want expand hint", summary)
+	if strings.Contains(summary, "[tab]") {
+		t.Fatalf("summary = %q, want no inline tab hint", summary)
 	}
-	if !strings.Contains(details, "[tab] collapse") {
-		t.Fatalf("details = %q, want collapse hint", details)
+	if strings.Contains(details, "[tab]") {
+		t.Fatalf("details = %q, want no inline tab hint", details)
+	}
+	if !strings.Contains(details, "echo pre") || !strings.Contains(details, "echo post") {
+		t.Fatalf("details = %q, want hook commands", details)
 	}
 	if runNoteHeight(details) <= runNoteHeight(summary) {
 		t.Fatalf("details height = %d, want greater than summary height %d", runNoteHeight(details), runNoteHeight(summary))
