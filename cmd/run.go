@@ -79,8 +79,11 @@ func executeRun(_ *cobra.Command, _ []string) error {
 	}
 
 	state := &formState{}
-	selectHeightForTask := func(name string, expanded bool) int {
-		return runSelectHeight(runTaskDescription(descByName[name], hooksByName[name], expanded))
+	selectHeightForTask := func(name string) int {
+		return runSelectHeight(descByName[name])
+	}
+	hooksHeightForTask := func(name string, expanded bool) int {
+		return runNoteHeight(formatHooksNote(hooksByName[name], expanded))
 	}
 
 	// Remove Tab from Select.Next so it doesn't submit the form.
@@ -93,11 +96,14 @@ func executeRun(_ *cobra.Command, _ []string) error {
 
 	var group *huh.Group
 	var picker *huh.Select[string]
-	setSelectHeight := func(name string, expanded bool) {
-		height := selectHeightForTask(name, expanded)
-		picker.Height(height)
+	var hooksNote *huh.Note
+	setLayoutHeight := func(name string, expanded bool) {
+		selectHeight := selectHeightForTask(name)
+		hooksHeight := hooksHeightForTask(name, expanded)
+		picker.Height(selectHeight)
+		hooksNote.Height(hooksHeight)
 		if group != nil {
-			group.WithHeight(height + 2)
+			group.WithHeight(selectHeight + hooksHeight + 3)
 		}
 	}
 
@@ -110,13 +116,17 @@ func executeRun(_ *cobra.Command, _ []string) error {
 		Accessor(accessor).
 		Inline(true).
 		DescriptionFunc(func() string {
-			return runTaskDescription(descByName[state.Name], hooksByName[state.Name], state.Expanded)
+			return descByName[state.Name]
+		}, state) // bound to *formState — re-evaluates when name changes
+	hooksNote = huh.NewNote().
+		DescriptionFunc(func() string {
+			return formatHooksNote(hooksByName[state.Name], state.Expanded)
 		}, state) // bound to *formState — re-evaluates when name or expanded changes
 	accessor.onSet = func(name string) {
-		setSelectHeight(name, state.Expanded)
+		setLayoutHeight(name, state.Expanded)
 	}
-	group = huh.NewGroup(picker)
-	setSelectHeight(state.Name, state.Expanded)
+	group = huh.NewGroup(picker, hooksNote)
+	setLayoutHeight(state.Name, state.Expanded)
 
 	form := huh.NewForm(group).
 		WithTheme(huh.ThemeFunc(OkTheme)).
@@ -129,7 +139,7 @@ func executeRun(_ *cobra.Command, _ []string) error {
 			tea.WithFilter(func(_ tea.Model, msg tea.Msg) tea.Msg {
 				if key, ok := msg.(tea.KeyPressMsg); ok && key.String() == "tab" {
 					state.Expanded = !state.Expanded
-					setSelectHeight(state.Name, state.Expanded)
+					setLayoutHeight(state.Name, state.Expanded)
 					return expandMsg{}
 				}
 				return msg
@@ -206,23 +216,20 @@ var (
 	hookSepStyle   = lipgloss.NewStyle().Faint(true)
 )
 
-func runTaskDescription(desc string, hooks *taskfile.TaskHooks, expanded bool) string {
-	note := formatHooksNote(hooks, expanded)
-	if note == "" {
-		return desc
-	}
-	if desc != "" {
-		return desc + "\n\n" + note
-	}
-	return note
-}
-
 func runSelectHeight(description string) int {
 	const titleAndOptionHeight = 5
 	if description == "" {
 		return titleAndOptionHeight
 	}
 	return titleAndOptionHeight + strings.Count(description, "\n") + 1
+}
+
+func runNoteHeight(note string) int {
+	if note == "" {
+		return 0
+	}
+	const noteFrameHeight = 2
+	return noteFrameHeight + strings.Count(note, "\n") + 1
 }
 
 func formatHooksNote(hooks *taskfile.TaskHooks, expanded bool) string {

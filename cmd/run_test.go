@@ -17,22 +17,22 @@ func TestFormatHooksNoteIgnoresEmptyHooks(t *testing.T) {
 	}
 }
 
-func TestRunSelectHeightExpandsForDetails(t *testing.T) {
+func TestRunNoteHeightExpandsForHookDetails(t *testing.T) {
 	hooks := &taskfile.TaskHooks{
 		AppName: "demo",
 		AppPre:  []string{"echo pre"},
 		AppPost: []string{"echo post"},
 	}
 
-	summary := runTaskDescription("Run demo", hooks, false)
-	details := runTaskDescription("Run demo", hooks, true)
+	summary := formatHooksNote(hooks, false)
+	details := formatHooksNote(hooks, true)
 	if !strings.Contains(summary, "[tab] expand") {
 		t.Fatalf("summary = %q, want expand hint", summary)
 	}
 	if !strings.Contains(details, "[tab] collapse") {
 		t.Fatalf("details = %q, want collapse hint", details)
 	}
-	if runSelectHeight(details) <= runSelectHeight(summary) {
-		t.Fatalf("details height = %d, want greater than summary height %d", runSelectHeight(details), runSelectHeight(summary))
+	if runNoteHeight(details) <= runNoteHeight(summary) {
+		t.Fatalf("details height = %d, want greater than summary height %d", runNoteHeight(details), runNoteHeight(summary))
 	}
 }
