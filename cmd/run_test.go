@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/rigerc/ok/internal/taskfile"
+	"github.com/spf13/cobra"
 )
 
 func TestFormatHooksNoteIgnoresEmptyHooks(t *testing.T) {
@@ -42,6 +43,51 @@ func TestTaskLocationArgsUsesGlobal(t *testing.T) {
 	got := taskLocationArgs()
 	want := []string{"--global"}
 	assertStringSlice(t, got, want)
+}
+
+func TestSplitRunArgsInteractiveWithPassthrough(t *testing.T) {
+	cmd := &cobra.Command{}
+	cmd.SetArgs([]string{"--", "--flag", "value"})
+	cmd.SetIn(strings.NewReader(""))
+	_ = cmd.ParseFlags([]string{"--", "--flag", "value"})
+
+	taskName, cliArgs := splitRunArgs(cmd, []string{"--flag", "value"})
+	if taskName != "" {
+		t.Fatalf("taskName = %q, want empty", taskName)
+	}
+	assertStringSlice(t, cliArgs, []string{"--flag", "value"})
+}
+
+func TestSplitRunArgsDirectTaskWithPassthrough(t *testing.T) {
+	cmd := &cobra.Command{}
+	cmd.SetArgs([]string{"build", "--", "--flag", "value"})
+	_ = cmd.ParseFlags([]string{"build", "--", "--flag", "value"})
+
+	taskName, cliArgs := splitRunArgs(cmd, []string{"build", "--flag", "value"})
+	if taskName != "build" {
+		t.Fatalf("taskName = %q, want build", taskName)
+	}
+	assertStringSlice(t, cliArgs, []string{"--flag", "value"})
+}
+
+func TestFindTask(t *testing.T) {
+	task, ok := findTask([]taskfile.Task{{Name: "build"}}, "build")
+	if !ok {
+		t.Fatal("expected task")
+	}
+	if task.Name != "build" {
+		t.Fatalf("task.Name = %q, want build", task.Name)
+	}
+}
+
+func TestRequiredStringRejectsBlankValues(t *testing.T) {
+	validate := requiredString("ENV")
+	if err := validate("value"); err != nil {
+		t.Fatalf("validate non-empty: %v", err)
+	}
+	if err := validate("  "); err == nil {
+		t.Fatal("expected blank value error")
+	}
 }
 
 func TestTaskRunArgsForwardsSelectedFlags(t *testing.T) {

@@ -20,8 +20,9 @@ var (
 func SetExampleTaskfile(b []byte) { exampleTaskfileBytes = b }
 
 var rootCmd = &cobra.Command{
-	Use:           "ok",
+	Use:           "ok [task] [-- args...]",
 	Short:         "Interactive Taskfile manager",
+	Args:          cobra.ArbitraryArgs,
 	SilenceUsage:  true,
 	SilenceErrors: true,
 	RunE:          executeRun,

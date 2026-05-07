@@ -35,10 +35,13 @@ var (
 )
 
 var runCmd = &cobra.Command{
-	Use:   "run",
+	Use:   "run [task] [-- args...]",
 	Short: "Pick and run a task interactively",
+	Args:  cobra.ArbitraryArgs,
 	RunE:  executeRun,
 }
+
+var execTask = syscall.Exec
 
 func addRunFlags(cmd *cobra.Command) {
 	cmd.Flags().BoolVar(&runDry, "dry", false, "compile and print tasks without executing them")
@@ -109,7 +112,9 @@ func (f *runSelectField) KeyBinds() []key.Binding {
 // causes every field to receive updateFieldMsg and re-check its bindings.
 type expandMsg struct{}
 
-func executeRun(_ *cobra.Command, _ []string) error {
+func executeRun(cmd *cobra.Command, args []string) error {
+	taskName, cliArgs := splitRunArgs(cmd, args)
+
 	taskBin, err := exec.LookPath("task")
 	if err != nil {
 		return fmt.Errorf("task is not installed; see https://taskfile.dev")
@@ -136,7 +141,7 @@ func executeRun(_ *cobra.Command, _ []string) error {
 		options[i] = huh.NewOption(t.Name, t.Name)
 	}
 
-	state := &formState{}
+	state := &formState{Name: taskName}
 	selectHeightForTask := func(name string) int {
 		return runSelectHeight(descByName[name])
 	}
@@ -209,21 +214,19 @@ func executeRun(_ *cobra.Command, _ []string) error {
 			}),
 		)
 
-	if err := form.Run(); err != nil {
-		if errors.Is(err, huh.ErrUserAborted) {
-			return nil
+	if taskName == "" {
+		if err := form.Run(); err != nil {
+			if errors.Is(err, huh.ErrUserAborted) {
+				return nil
+			}
+			return err
 		}
-		return err
 	}
 	selectedName := state.Name
 
-	// Find the selected task for its vars.
-	var selected taskfile.Task
-	for _, t := range tasks {
-		if t.Name == selectedName {
-			selected = t
-			break
-		}
+	selected, ok := findTask(tasks, selectedName)
+	if !ok {
+		return fmt.Errorf("task %q not found; run `ok list` to see available tasks", selectedName)
 	}
 
 	// Build a typed var form when the task declares required variables.
@@ -242,11 +245,13 @@ func executeRun(_ *cobra.Command, _ []string) error {
 				fields[idx] = huh.NewSelect[string]().
 					Title(v.Name).
 					Options(enumOpts...).
-					Value(&vals[idx])
+					Value(&vals[idx]).
+					Validate(requiredString(v.Name))
 			} else {
 				fields[idx] = huh.NewInput().
 					Title(v.Name).
-					Value(&vals[idx])
+					Value(&vals[idx]).
+					Validate(requiredString(v.Name))
 			}
 		}
 
@@ -258,9 +263,11 @@ func executeRun(_ *cobra.Command, _ []string) error {
 		}
 
 		for i, v := range selected.Vars {
-			if val := strings.TrimSpace(vals[i]); val != "" {
-				varArgs = append(varArgs, v.Name+"="+val)
+			val := strings.TrimSpace(vals[i])
+			if val == "" {
+				return fmt.Errorf("required variable %q cannot be blank", v.Name)
 			}
+			varArgs = append(varArgs, v.Name+"="+val)
 		}
 	}
 
@@ -269,7 +276,43 @@ func executeRun(_ *cobra.Command, _ []string) error {
 	argv = append(argv, taskRunArgs()...)
 	argv = append(argv, selected.Name)
 	argv = append(argv, varArgs...)
-	return syscall.Exec(taskBin, argv, os.Environ())
+	if len(cliArgs) > 0 {
+		argv = append(argv, "--")
+		argv = append(argv, cliArgs...)
+	}
+	return execTask(taskBin, argv, os.Environ())
+}
+
+func splitRunArgs(cmd *cobra.Command, args []string) (string, []string) {
+	dash := cmd.ArgsLenAtDash()
+	if dash == 0 {
+		return "", args
+	}
+	if dash > 0 {
+		return args[0], args[dash:]
+	}
+	if len(args) == 0 {
+		return "", nil
+	}
+	return args[0], args[1:]
+}
+
+func findTask(tasks []taskfile.Task, name string) (taskfile.Task, bool) {
+	for _, t := range tasks {
+		if t.Name == name {
+			return t, true
+		}
+	}
+	return taskfile.Task{}, false
+}
+
+func requiredString(name string) func(string) error {
+	return func(value string) error {
+		if strings.TrimSpace(value) == "" {
+			return fmt.Errorf("%s is required", name)
+		}
+		return nil
+	}
 }
 
 func taskLocationArgs() []string {
