@@ -115,3 +115,8 @@
 {"ts":"2026-05-08T00:21:47.744792453+02:00","cmd":"ws","sub":"tag","session":"ses_ab450c","ok":true,"dur_ms":584}
 {"ts":"2026-05-08T00:30:29.575244712+02:00","cmd":"ws","sub":"log","session":"ses_ab450c","ok":true,"dur_ms":81}
 {"ts":"2026-05-08T00:30:29.734059132+02:00","cmd":"review","session":"ses_ab450c","ok":true,"dur_ms":144}
+{"ts":"2026-05-08T00:30:39.70060296+02:00","cmd":"ws","sub":"handoff","flags":{"decision":"[Keep Task binary as source of truth instead of Task Go package API for now because package API is documented experimental.]","done":"[Metadata/parsing work committed in 3bcc5b0]","remaining":"[Full include-aware enrichment (td-3c81b0) remains open; current docs record known limits.]"},"session":"ses_ab450c","ok":true,"dur_ms":582}
+{"ts":"2026-05-08T00:30:50.056382374+02:00","cmd":"ws","sub":"start","session":"ses_ab450c","ok":true,"dur_ms":130}
+{"ts":"2026-05-08T00:30:50.290144651+02:00","cmd":"ws","sub":"tag","session":"ses_ab450c","ok":true,"dur_ms":689}
+{"ts":"2026-05-08T00:33:38.10125252+02:00","cmd":"ws","sub":"log","session":"ses_ab450c","ok":true,"dur_ms":84}
+{"ts":"2026-05-08T00:33:38.266487248+02:00","cmd":"review","session":"ses_ab450c","ok":true,"dur_ms":153}

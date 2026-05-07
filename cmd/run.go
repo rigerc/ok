@@ -136,9 +136,9 @@ func executeRun(cmd *cobra.Command, args []string) error {
 	hooksByName := make(map[string]*taskfile.TaskHooks, len(tasks))
 	options := make([]huh.Option[string], len(tasks))
 	for i, t := range tasks {
-		descByName[t.Name] = t.Desc
+		descByName[t.Name] = formatTaskDetails(t)
 		hooksByName[t.Name] = t.Hooks
-		options[i] = huh.NewOption(t.Name, t.Name)
+		options[i] = huh.NewOption(formatTaskOption(t), t.Name)
 	}
 
 	state := &formState{Name: taskName}
@@ -374,6 +374,54 @@ func taskRunArgs() []string {
 		args = append(args, "--summary")
 	}
 	return args
+}
+
+func formatTaskOption(t taskfile.Task) string {
+	if len(t.Aliases) == 0 {
+		return t.Name
+	}
+	return fmt.Sprintf("%s (%s)", t.Name, strings.Join(t.Aliases, ", "))
+}
+
+func formatTaskDetails(t taskfile.Task) string {
+	parts := []string{}
+	if t.Desc != "" {
+		parts = append(parts, t.Desc)
+	}
+	if t.Summary != "" && t.Summary != t.Desc {
+		parts = append(parts, t.Summary)
+	}
+	if len(t.Aliases) > 0 {
+		parts = append(parts, "aliases: "+strings.Join(t.Aliases, ", "))
+	}
+	if len(t.Deps) > 0 {
+		parts = append(parts, "deps: "+strings.Join(t.Deps, ", "))
+	}
+	if len(t.Sources) > 0 {
+		parts = append(parts, "sources: "+strings.Join(t.Sources, ", "))
+	}
+	if len(t.Generates) > 0 {
+		parts = append(parts, "generates: "+strings.Join(t.Generates, ", "))
+	}
+	if len(t.Status) > 0 {
+		parts = append(parts, "status: "+strings.Join(t.Status, "; "))
+	}
+	if len(t.Preconditions) > 0 {
+		parts = append(parts, "preconditions: "+strings.Join(t.Preconditions, "; "))
+	}
+	if len(t.Platforms) > 0 {
+		parts = append(parts, "platforms: "+strings.Join(t.Platforms, ", "))
+	}
+	if t.Prompt != "" {
+		parts = append(parts, "prompt: "+t.Prompt)
+	}
+	if t.Dir != "" {
+		parts = append(parts, "dir: "+t.Dir)
+	}
+	if t.Location != nil && t.Location.Taskfile != "" {
+		parts = append(parts, fmt.Sprintf("source: %s:%d", t.Location.Taskfile, t.Location.Line))
+	}
+	return strings.Join(parts, "\n")
 }
 
 // --- hook note formatting ---

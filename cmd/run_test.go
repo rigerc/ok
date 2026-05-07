@@ -24,6 +24,46 @@ func TestHasDisplayableHooksHandlesNil(t *testing.T) {
 	}
 }
 
+func TestFormatTaskOptionIncludesAliases(t *testing.T) {
+	got := formatTaskOption(taskfile.Task{Name: "build", Aliases: []string{"b", "compile"}})
+	if got != "build (b, compile)" {
+		t.Fatalf("got %q", got)
+	}
+}
+
+func TestFormatTaskDetailsIncludesRichMetadata(t *testing.T) {
+	got := formatTaskDetails(taskfile.Task{
+		Name:      "test",
+		Desc:      "Run tests",
+		Summary:   "Runs all packages",
+		Aliases:   []string{"t"},
+		Deps:      []string{"build"},
+		Sources:   []string{"**/*.go"},
+		Generates: []string{"coverage.out"},
+		Platforms: []string{"linux"},
+		Prompt:    "Run now?",
+		Dir:       "backend",
+	})
+	for _, want := range []string{"Run tests", "Runs all packages", "aliases: t", "deps: build", "sources: **/*.go", "generates: coverage.out", "platforms: linux", "prompt: Run now?", "dir: backend"} {
+		if !strings.Contains(got, want) {
+			t.Fatalf("details = %q, want %q", got, want)
+		}
+	}
+}
+
+func TestMatchesCompletionUsesTaskNamesAndAliases(t *testing.T) {
+	task := taskfile.Task{Name: "build", Aliases: []string{"compile"}}
+	if !matchesCompletion(task, "b") {
+		t.Fatal("expected name match")
+	}
+	if !matchesCompletion(task, "comp") {
+		t.Fatal("expected alias match")
+	}
+	if matchesCompletion(task, "test") {
+		t.Fatal("unexpected match")
+	}
+}
+
 func TestTaskLocationArgsUsesDirAndTaskfile(t *testing.T) {
 	resetRunFlagState(t)
 
