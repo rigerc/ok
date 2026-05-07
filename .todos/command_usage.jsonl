@@ -1,1 +1,16 @@
 {"ts":"2026-05-07T20:58:50.579409745+02:00","cmd":"init","session":"ses_7a145f","ok":true,"dur_ms":129}
+{"ts":"2026-05-07T23:40:41.258079909+02:00","cmd":"usage","flags":{"new-session":"true"},"session":"ses_ab450c","ok":true,"dur_ms":61}
+{"ts":"2026-05-07T23:41:08.745840212+02:00","cmd":"list","flags":{"json":"true"},"session":"ses_ab450c","ok":true,"dur_ms":4}
+{"ts":"2026-05-07T23:41:12.298674528+02:00","cmd":"create","ok":true,"dur_ms":0}
+{"ts":"2026-05-07T23:41:35.985094824+02:00","cmd":"create","flags":{"acceptance-file":"/tmp/ok-live-hooks-acceptance.md","description-file":"/tmp/ok-live-hooks-plan.md","labels":"[\"tui,taskfile,hooks\"]","priority":"P1","type":"bug"},"session":"ses_ab450c","ok":true,"dur_ms":111}
+{"ts":"2026-05-07T23:41:38.029083957+02:00","cmd":"link","session":"ses_ab450c","ok":true,"dur_ms":73}
+{"ts":"2026-05-07T23:41:38.166029634+02:00","cmd":"show","session":"ses_ab450c","ok":true,"dur_ms":3}
+{"ts":"2026-05-07T23:44:08.87051736+02:00","cmd":"update","ok":true,"dur_ms":0}
+{"ts":"2026-05-07T23:44:08.892636407+02:00","cmd":"log","ok":true,"dur_ms":0}
+{"ts":"2026-05-07T23:44:24.448784433+02:00","cmd":"update","flags":{"append":"true","description-file":"-"},"session":"ses_ab450c","ok":true,"dur_ms":67}
+{"ts":"2026-05-07T23:44:24.579803523+02:00","cmd":"log","flags":{"result":"true"},"session":"ses_ab450c","ok":true,"dur_ms":62}
+{"ts":"2026-05-07T23:44:50.164713772+02:00","cmd":"start","session":"ses_ab450c","ok":true,"dur_ms":118}
+{"ts":"2026-05-07T23:44:50.354413385+02:00","cmd":"log","session":"ses_ab450c","ok":true,"dur_ms":84}
+{"ts":"2026-05-07T23:46:54.26199001+02:00","cmd":"log","flags":{"result":"true"},"session":"ses_ab450c","ok":true,"dur_ms":64}
+{"ts":"2026-05-07T23:51:16.312065715+02:00","cmd":"log","flags":{"result":"true"},"session":"ses_ab450c","ok":true,"dur_ms":206}
+{"ts":"2026-05-07T23:52:28.078834924+02:00","cmd":"log","flags":{"result":"true"},"session":"ses_ab450c","ok":true,"dur_ms":202}

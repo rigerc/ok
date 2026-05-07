@@ -1,5 +1,7 @@
 ---
+root: false
 description: Project conventions
+globs: []
 ---
 
 # Common Rules

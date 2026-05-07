@@ -48,7 +48,7 @@ tag:
 	echo "--- tag: done ---"
 
 tokens:
-	@FILES="SKILL.md $$(sed -n 's|.*](\.claude/skills/repo-copier([^)]*\.md\)).*|\1|p' SKILL.md)"; \
+	@FILES="SKILL.md $$(sed -n 's|.*](\.agents/skills/repo-copier([^)]*\.md\)).*|\1|p' SKILL.md)"; \
 	TOTAL=0; \
 	for f in $$FILES; do \
 		if [ -f "$$f" ]; then \

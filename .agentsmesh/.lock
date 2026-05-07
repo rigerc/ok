@@ -1,7 +1,7 @@
 # Auto-generated. DO NOT EDIT MANUALLY.
 # Tracks the state of all config files for team conflict resolution.
 
-generated_at: 2026-05-07T18:58:58.871Z
+generated_at: 2026-05-07T20:09:01.237Z
 generated_by: bond
 lib_version: 0.11.0
 checksums:
@@ -14,27 +14,228 @@ checksums:
   permissions.yaml: sha256:928e45ce5b43ca076ba2ad8d2884a676fa244d47dc85a801f0acb92c2f1fab13
   rules/_example.md: sha256:3aed4a8359f650ceed854ce037489ba60bfaf245f46df11b164e9d6dd5f29b42
   rules/_root.md: sha256:d20b1f94a0cb5f2ad5a58bc2c06df2740fb35db5cff02f508d61f3991b524f17
-  rules/common.md: sha256:c781f3bdbb8a11339a044bf604901a2e6fd55c69f25a6aa0b6b507c219bbd0ac
+  rules/common.md: sha256:698a918c8e92d9669b926c278ada5244c468a5ecf314978150c6d09f7ee6225d
   skills/agentsmesh/SKILL.md: sha256:cf3181726e7bfbf7c579ee2cb1337e7a66a207f79cda7dad98c1c71035026183
   skills/agentsmesh/references/canonical-features.md: sha256:4600cd904b5a59f4cdc414690016bd7953efc61053cd35b32b7ab9907b873cf3
   skills/agentsmesh/references/configuration.md: sha256:2686b7497f02406cf19f6fbb4ba57853cce27998d9020e04f9d4b55bc97630f8
   skills/agentsmesh/references/targets.md: sha256:eaf64330d2f1c4dc0ae96c118f2f859171349baec10b3ca7b512d32c30f205e8
+  skills/bubbletea-v2/SKILL.md: sha256:3c60361aed88404ebeecaa84ef3189701d0ac859864936cd9e9ae55d9969f7cc
+  skills/bubbletea-v2/references/API-REFERENCE.md: sha256:7deb0a168a0194482a4a481750106364f8a50753a4cb53eaf1431b8cf24315d4
+  skills/bubbletea-v2/references/ARCHITECTURE.md: sha256:8848922a7b65e3abf289045d993660b94a3fde8c4f5ff5d4c8afe752ad6fc705
+  skills/bubbletea-v2/references/KEYS.md: sha256:b02318a9979feee0e3e8ea385c1c3cff1633ee30327aae5ff94a7af713eda8e3
+  skills/bubbletea-v2/references/PATTERNS.md: sha256:08076eeab690c50e6139c99dd549aed9a0dacfdeb6d88e882dc4fa99fe2c6633
+  skills/bubbletea-v2/references/TERMINAL-FEATURES.md: sha256:85e16399437c44799cd425ab57cdfc8513676f35ee833d9709dc87f1e99f06ea
+  skills/bubbletea-v2/references/UPGRADE_GUIDE_V2.md: sha256:11465cdff562d924ec3b06cd010db9a37cfe630a5b29853d00b6785e193c3b8c
+  skills/bubbletea-v2/references/VIEW-FEATURES.md: sha256:d7e746110aa991e60795fae56c21d17693a579eecf5ef5dddeb501a681e4035b
+  skills/bubbletea-v2/references/_examples/README.md: sha256:91296e30e4b58486b39e294b1be8b02efd0eb0827818c974cd014bc590a9509b
+  skills/bubbletea-v2/references/_examples/altscreen-toggle/README.md: sha256:424a3fc95319eb8cb7d955c753cc698ef32eeff3054431378696cbd52e9383e9
+  skills/bubbletea-v2/references/_examples/altscreen-toggle/main.go: sha256:9127b4033c87bd0c48108598313158aa8705bddd79455dc3981d063592f06923
+  skills/bubbletea-v2/references/_examples/autocomplete/main.go: sha256:570e585030d0178a5b6556ef13b72cda41300529797adff735902161d0643cbb
+  skills/bubbletea-v2/references/_examples/canvas/main.go: sha256:7e38a27e7f7b6e3fc321c3c25cc8d75fa5e5ce82829a23dbd4f2fab9ff9eda35
+  skills/bubbletea-v2/references/_examples/capability/main.go: sha256:30a58de04e327eb6bc5634fc2542db3a9b22b5319c400f65e3d603548aea2853
+  skills/bubbletea-v2/references/_examples/cellbuffer/main.go: sha256:4628a8e82bd8e7d9c7dd7802f0d9cd6b8eae16ec07bcfdc5be1a29e50dc0126d
+  skills/bubbletea-v2/references/_examples/chat/README.md: sha256:0927563dad6ffb33334fbbb2bdd421870ac889c0bd6f267d4f4675515632d7a9
+  skills/bubbletea-v2/references/_examples/chat/main.go: sha256:2620296f2ea3ae5e93ce21c6ec6bae44332c81db3503cf76a3f7d39307f21825
+  skills/bubbletea-v2/references/_examples/clickable/main.go: sha256:9a9ba7f3b2d13884b3de89405e96e896cb6782a34a001bab9fb6dd3a53a342cf
+  skills/bubbletea-v2/references/_examples/clickable/words.go: sha256:06a74d1ca4272e89e12174dcc2239f98c406ba9ceb69f32333d4edd54c750b42
+  skills/bubbletea-v2/references/_examples/colorprofile/main.go: sha256:8155753bbd52358c91206c23f7bcf3dac962e6f04ce717141f01d399a5fcfe40
+  skills/bubbletea-v2/references/_examples/composable-views/README.md: sha256:a3ef8b944c668ed113bab603bb303322c020fe63a3445460d01994415975037b
+  skills/bubbletea-v2/references/_examples/composable-views/main.go: sha256:724c11400c0f121c771cb81feaab738aaf0000e70183e72bfb4f29bc89dfa482
+  skills/bubbletea-v2/references/_examples/cursor-style/main.go: sha256:db602d0b05b501e3a7ee1aecb20776ba5f4b28fb0cab5e3eed291190bd476c93
+  skills/bubbletea-v2/references/_examples/debounce/README.md: sha256:e4d5d7fe02f7a12922013058d124306e13439f8d5f11706b229dc1fe912eeeef
+  skills/bubbletea-v2/references/_examples/debounce/main.go: sha256:214a41806f70fc13f4e0fca86325b459f77703948f73edc39d90a5f7f1350a73
+  skills/bubbletea-v2/references/_examples/doom-fire/main.go: sha256:54d46f24b88e92759c44187074553a25058afdee69210b598fb4e381083fd975
+  skills/bubbletea-v2/references/_examples/exec/README.md: sha256:1b26864383ad45acce5061f9fc5ae290fda39b4d2322c497aac38bd02ae82cf9
+  skills/bubbletea-v2/references/_examples/exec/main.go: sha256:f925f29ba87eba622b6035afc6515a870f01f918dd44bd22b3eb95e17265a4ac
+  skills/bubbletea-v2/references/_examples/eyes/main.go: sha256:c2d751bf991ab29ff0bbab8dfe81d259f9c7e993845363cce2c4f5f435efb28c
+  skills/bubbletea-v2/references/_examples/file-picker/main.go: sha256:1285fcc095eb9573c303f48285372af1c7937c2205e1086c7ac0f18d589abe33
+  skills/bubbletea-v2/references/_examples/focus-blur/main.go: sha256:de62b72b4efe52ad97f442a32e3f417f0f7055de993557731435b06cd9e9ed5f
+  skills/bubbletea-v2/references/_examples/fullscreen/README.md: sha256:29945d47c23b62b8fb8292c04aea50c2c3ca36d6c503a17dde7980426657436b
+  skills/bubbletea-v2/references/_examples/fullscreen/main.go: sha256:7965cde491237d6cbdb8af6ddfb0722f30f95f71467361000992165aed068e2f
+  skills/bubbletea-v2/references/_examples/glamour/README.md: sha256:5e6b194ad86eb915c81ff159355cf8490bb623d2b0c8c3c63c8a899f390b2c1c
+  skills/bubbletea-v2/references/_examples/glamour/main.go: sha256:08f7d3929aa5246be9a728402c355b1c991ec9706fd000b9fb6df0107e0623d0
+  skills/bubbletea-v2/references/_examples/go.mod: sha256:557a7d7990acb254dde88e649be13bd1e07fc7e3a687855a4b5f0268ec55c12f
+  skills/bubbletea-v2/references/_examples/go.sum: sha256:adb38a8f7d1db46fb5eaba6005125dce31b4a7215bc60e315452f44aafb09afe
+  skills/bubbletea-v2/references/_examples/help/README.md: sha256:c396a44d0d30086d34ac84aa7ee8ac8d943e18bf6efcf6be76c623c2ff37528c
+  skills/bubbletea-v2/references/_examples/help/main.go: sha256:73249da77891b730114376b4e287309f74f08ef47d610ef2afe89c8b58d93c21
+  skills/bubbletea-v2/references/_examples/http/README.md: sha256:1f1ae7b54368f41da3bdb517f7843f547c23006c01cf6c0660ea6fcac74b21d4
+  skills/bubbletea-v2/references/_examples/http/main.go: sha256:8ac6a33e84a569249951212edb7b9ab11db713004f1430595b6a612d48006eb4
+  skills/bubbletea-v2/references/_examples/isbn-form/isbn-form.tape: sha256:e23e88c0eded2b0abab570b3f4345ee54fbd5d19a0b84f30eca97e7c89345022
+  skills/bubbletea-v2/references/_examples/isbn-form/main.go: sha256:c557d028ca0b1b2bdb2d93ece89122dbb75005c1ea7ce33e4310673eba8bb4c8
+  skills/bubbletea-v2/references/_examples/keyboard-enhancements/main.go: sha256:eae6c2d897eb35d76054bdee356b7d4dc45fba7f3732a2d7ba373d098e96f290
+  skills/bubbletea-v2/references/_examples/list-default/README.md: sha256:95365a0dd249debf80dc9e3b81c047f23596eab4a83a8d5ff5c383cae38f9308
+  skills/bubbletea-v2/references/_examples/list-default/main.go: sha256:63c19d1b0bea2d56e15d28cc6ee1480e5f83c5a7ee06b0415dad2253db53da8d
+  skills/bubbletea-v2/references/_examples/list-fancy/README.md: sha256:0c0c4b311ffb998597c985d8f2cff194e5f922abb07a314dd31e6dd2b6a37fec
+  skills/bubbletea-v2/references/_examples/list-fancy/delegate.go: sha256:e108f07284c0a36802cbed3dd3abb7b15fbb75abd8f58abe2fe23eb0fdf79bb9
+  skills/bubbletea-v2/references/_examples/list-fancy/main.go: sha256:2d57f9beb4da57bb8423db34d46f15bfbb2d204050a90f186845085e142dfee0
+  skills/bubbletea-v2/references/_examples/list-fancy/randomitems.go: sha256:7ea472145d5ad1166ce74778cc370fcdafc28330f15500401ea050514a2de315
+  skills/bubbletea-v2/references/_examples/list-simple/README.md: sha256:f26d6d7c669905c9a6a267f46d6bbb17d474c236d7b20890378673311eb525be
+  skills/bubbletea-v2/references/_examples/list-simple/main.go: sha256:f36abf29e38ee5c4b2ff6051d2e25ffbb644294ce31b28a30edc73b32918c407
+  skills/bubbletea-v2/references/_examples/mouse/main.go: sha256:1ed82d2b1be3d38aef8e1cde5945cc76b4ae2b8538553bdb28f3f87ffca8247d
+  skills/bubbletea-v2/references/_examples/package-manager/README.md: sha256:cbc39e96784ee98c4644532592df5b56a19389a16b00eadf4008cdaf7e871ae0
+  skills/bubbletea-v2/references/_examples/package-manager/main.go: sha256:48b5e546ca4e71b6cdb545b735a77f0c7c5d6a56c3a53fe7e9846377b705a15e
+  skills/bubbletea-v2/references/_examples/package-manager/packages.go: sha256:0c86a7325a5a27b748beb2969c44ed4e73e8e6720e66ebdadd2051ce46a29371
+  skills/bubbletea-v2/references/_examples/pager/README.md: sha256:4da9f82e0e13b734681564a222363aaab90aaeecd62543e51e44bb24d461825a
+  skills/bubbletea-v2/references/_examples/pager/artichoke.md: sha256:35a760fed60ed59384827e8bcc0445aa52a02daa37f275eee73914999d3c82f3
+  skills/bubbletea-v2/references/_examples/pager/main.go: sha256:6c77e103794d0898944a05ce4d3017dd18adc286397d86f0fd93819f52bd5a13
+  skills/bubbletea-v2/references/_examples/paginator/README.md: sha256:a93845b919290e7842797155ca9b2ef9106d34a9e60724a36b209e7f3e5f457f
+  skills/bubbletea-v2/references/_examples/paginator/main.go: sha256:402ea9ef3d7293c9c722fff841f96064f82309fd66b3cb86181a14d4beba85e5
+  skills/bubbletea-v2/references/_examples/pipe/README.md: sha256:86d3a1496994baf40d03663c78bdfd12778daa85b3c9ba1065efc346d659cb44
+  skills/bubbletea-v2/references/_examples/pipe/main.go: sha256:ab3dfdd0a9d9a227b1eb8b7530df26a4c5c1e53870ce2da70496cc96b7133d07
+  skills/bubbletea-v2/references/_examples/prevent-quit/main.go: sha256:fb5ed27c98ad1eaf032b7e0fa35aac6ea4694d1db8549a069ba2df5aadd984eb
+  skills/bubbletea-v2/references/_examples/print-key/main.go: sha256:68c1d46e08dadf0e41533ef6634350208b8c1455efff3ddbe0bf8d0fb742bf0f
+  skills/bubbletea-v2/references/_examples/progress-animated/README.md: sha256:c6655531c37fb57220d747fee197e02e9923b29506adeeaf999d55c1bd623a33
+  skills/bubbletea-v2/references/_examples/progress-animated/main.go: sha256:c43f209ef90a76ed21fd914ccb78638c778d95903109391aa9512033cebbc24e
+  skills/bubbletea-v2/references/_examples/progress-bar/main.go: sha256:0519bc85880d2cadbc9c394fbd9d22aba418ade444241e6cb25ef8406dacda20
+  skills/bubbletea-v2/references/_examples/progress-download/README.md: sha256:ac5e394ba812515f2ce280c0a9889768fbec46d1548fed816550e90d32053636
+  skills/bubbletea-v2/references/_examples/progress-download/main.go: sha256:33fce8f3b8fe41c1d4811c8f3076d896894673a2136f5a9ae2dabf3eec65c43c
+  skills/bubbletea-v2/references/_examples/progress-download/tui.go: sha256:130b3026e4908351327b4220ed09d2ae900a02f666b506380caec1def2db5431
+  skills/bubbletea-v2/references/_examples/progress-static/README.md: sha256:ea7b77fe41d4cd33f7331176428701700df027a92affde442b852fc3d2cadb94
+  skills/bubbletea-v2/references/_examples/progress-static/main.go: sha256:7300131de29a08094679a5e01f8894ec68fc7ea9eda7f11ec33ec4db42958854
+  skills/bubbletea-v2/references/_examples/query-term/main.go: sha256:7445f998903c58c9b611230e917297219f1ba9d9490629219c14d32d30494385
+  skills/bubbletea-v2/references/_examples/realtime/README.md: sha256:ed877dc185b06b310accf472d9b3c33f1f6ac26a2e98f3f471cc7bc0f561dd8b
+  skills/bubbletea-v2/references/_examples/realtime/main.go: sha256:dcdf0e72603bc5d857a7a73de6512f99ee0a0dd912aba3a1a11845cf2a401cd0
+  skills/bubbletea-v2/references/_examples/result/README.md: sha256:15bb667be810e75b486d02afa2d47ba795ef933e3342fd543c739d668175414d
+  skills/bubbletea-v2/references/_examples/result/main.go: sha256:d9f3e9fb7e98855d4ed0670fb1238da58ad40f47035deccc21ca9773dc8831d5
+  skills/bubbletea-v2/references/_examples/send-msg/README.md: sha256:1f89a3f0b66d66ec836a54212be18c168a8daecc4536f43533649de29333a385
+  skills/bubbletea-v2/references/_examples/send-msg/main.go: sha256:aa43ca1b30113727ba6816e88a19d7eaec8b11d5391afde7bd718eadc57f9dbb
+  skills/bubbletea-v2/references/_examples/sequence/README.md: sha256:dfbf1fa6d6ea056f9181ca680c0ccb1a6745a6891365d0d7bd0d6f104ad791ff
+  skills/bubbletea-v2/references/_examples/sequence/main.go: sha256:f0e3960a946ff1e4c1fee314662881d723e48b378621566e364b1fe12031a3a1
+  skills/bubbletea-v2/references/_examples/set-terminal-color/main.go: sha256:0577f5a312f77efc0b5a52dfbd6d953d711c50655ddb22acbe6b77124aa740bd
+  skills/bubbletea-v2/references/_examples/set-window-title/main.go: sha256:d9189e59f397e5258752d0862e7108fbc396905e07eca33ffbdd7386c06f5306
+  skills/bubbletea-v2/references/_examples/simple/README.md: sha256:2bd0a7015075789a5f3b59d85be67457e3127c6c7d97ad3cf46d2b1cf937c0e7
+  skills/bubbletea-v2/references/_examples/simple/main.go: sha256:e45bc4f4225336df6ae6773afe05b82728f66ca391d7d6ebff374b5367b78754
+  skills/bubbletea-v2/references/_examples/simple/main_test.go: sha256:8e5b79b0ecc758c451cf08136357c92353fec31f7992da4f5d5cb361a353aea2
+  skills/bubbletea-v2/references/_examples/simple/testdata/TestApp.golden: sha256:fbd068c7d023d2e01d5e2b6c74b812c922d8d0ad32ab38632b0090a1147ef4ae
+  skills/bubbletea-v2/references/_examples/space/main.go: sha256:76e50b56b6ea7d122cd53541bf53a45dba1c30e0dada798947626ada4ef96567
+  skills/bubbletea-v2/references/_examples/spinner/README.md: sha256:7ee2c2df9be996c4571dc537c3bb57713760880793a97305d7d769f0a7040395
+  skills/bubbletea-v2/references/_examples/spinner/main.go: sha256:ffc68ff26382123240b5d6c1f43721e8affd6baa776961aa150f055d9993b4b1
+  skills/bubbletea-v2/references/_examples/spinners/README.md: sha256:f485fce294eb301dc6b7639b0bac83fd0ef11992116271f712d7b28ecc098f37
+  skills/bubbletea-v2/references/_examples/spinners/main.go: sha256:f98cc2e89d014d6a23ab4bab2bcd509bc292dc7c81c90b5881d0f2badd89c8b0
+  skills/bubbletea-v2/references/_examples/splash/main.go: sha256:d6abd80c7e295bf48fef44c570a2c0e6768104eae9b5d3be8ccc775210fd2f45
+  skills/bubbletea-v2/references/_examples/split-editors/README.md: sha256:8d8f1a3af13c6adaefd493e6f71888b85988946734a9a8afe27f3cd7befe1311
+  skills/bubbletea-v2/references/_examples/split-editors/main.go: sha256:c4b81daf99021110d5272fc36620d1c0ef341850b8ae380b7319776303aacb1d
+  skills/bubbletea-v2/references/_examples/stopwatch/README.md: sha256:acbe29dab9c874035538e93d5a48c7a5b87e6c8284d437c444465afae0fd77b8
+  skills/bubbletea-v2/references/_examples/stopwatch/main.go: sha256:8e028d404d462a1952bcf4510619c98fc67156feb2e131755d500a713af73940
+  skills/bubbletea-v2/references/_examples/suspend/main.go: sha256:1f3d91e5fc49f01c52572de1880bc65427383bc6869b171f3c5692bdf2cbf51a
+  skills/bubbletea-v2/references/_examples/table/README.md: sha256:e450bee550a38d0de8d4df26ab1787e57ea19bd4cd750127babe0db357901944
+  skills/bubbletea-v2/references/_examples/table/main.go: sha256:67485d75dabfe2063fb36724082f540244564f599c3db35668603d79a5b30452
+  skills/bubbletea-v2/references/_examples/table-resize/main.go: sha256:8962da95a6e30d40424cc5a31427a74cce94929ece4bdafb614cfcfed2afe9ce
+  skills/bubbletea-v2/references/_examples/tabs/README.md: sha256:15dd1fa4e186d1729d07014b6d17d55a542810b467724d513078181348527fa1
+  skills/bubbletea-v2/references/_examples/tabs/main.go: sha256:01684114c4b7705e4e928ae7365c195e686c1ef83734e16578cb163882163565
+  skills/bubbletea-v2/references/_examples/textarea/README.md: sha256:0f6dd38f05cd57e1859889d9f90828e4b913ee802be6d06ca488410b7dfeb453
+  skills/bubbletea-v2/references/_examples/textarea/main.go: sha256:b0bf5f8342bf40b087a6747c6bb68d51f21248365133200271fa395974260249
+  skills/bubbletea-v2/references/_examples/textinput/README.md: sha256:689fcb03fa770a4ac1068611a19a8c3b005b29d4090fbc939042f9492ee4b326
+  skills/bubbletea-v2/references/_examples/textinput/main.go: sha256:8f2de360c7b10cc25fe3d723385bd2bc12050c5569bb2998294c04091a5d8299
+  skills/bubbletea-v2/references/_examples/textinputs/README.md: sha256:63cbf57c69ac5850c51cf005eb8f91088c92d94144ca0ef2e043a3c950780617
+  skills/bubbletea-v2/references/_examples/textinputs/main.go: sha256:9d27edea1fd664e703abe981475b1ed50e5463fc44fcac4a343542a967b95c7a
+  skills/bubbletea-v2/references/_examples/timer/README.md: sha256:ac6c5232505b87d2dc0dfa1268177c5065dcf6cf42c350ea6a1a137a2b541eae
+  skills/bubbletea-v2/references/_examples/timer/main.go: sha256:0a44ea98b50554d3d63d2677993f81fc14a6e445eb008f8d2b418b78b86c6850
+  skills/bubbletea-v2/references/_examples/tui-daemon-combo/README.md: sha256:4198d10c77617f545182054c3f4cd6e1d9a6cd8290d0055170d2f8bc940e5bca
+  skills/bubbletea-v2/references/_examples/tui-daemon-combo/main.go: sha256:858f6f5623049c8500fecdf2986150a4b77872fac8b0cb06c78500b0f5ae2f85
+  skills/bubbletea-v2/references/_examples/vanish/main.go: sha256:0972c98249471400ca7ff607c7fb64e347553b692a6008eb52efe3916e87ddca
+  skills/bubbletea-v2/references/_examples/views/README.md: sha256:0129ef579144543593cb4c1a5c050cc7043a828b5234adff7dbd470346eff18c
+  skills/bubbletea-v2/references/_examples/views/main.go: sha256:0d792feb60af0ecae63d239c32cc73e23583e64259d705c2d10b756799797bae
+  skills/bubbletea-v2/references/_examples/window-size/main.go: sha256:6aa3e3a7aff449d8de943cd6951241e6a8146ebf70941c5c91281ef7d543f5bf
+  skills/bubbletea-v2/references/_template-v2/.github/dependabot.yml: sha256:98dceee68b1f393d0ca543cdaeba9a9625731494587068da2c52d55e74c9f32d
+  skills/bubbletea-v2/references/_template-v2/.github/workflows/build.yml: sha256:1cc015fd24ac29aab790d6fd464787e0c505ba512c8636050fc6463924b6f308
+  skills/bubbletea-v2/references/_template-v2/.github/workflows/dependabot-sync.yml: sha256:0249803b2aacc20ffbad1e9fae1fc2b05dc643bbe7c82730c7365a3560c6a71c
+  skills/bubbletea-v2/references/_template-v2/.github/workflows/lint.yml: sha256:d1bd358f12ab740e31f82c80ba3f36d654dcd4a82dd6bad58d902acf44bdba54
+  skills/bubbletea-v2/references/_template-v2/.github/workflows/release.yml: sha256:9e037452ab8daf3c33e07a5572b88eaa1a27c7f5563bb473db6ffc60797768ef
+  skills/bubbletea-v2/references/_template-v2/.gitignore: sha256:c6d14c138330b2c9270c3634f0de05b4ed11468aafdb0c878c94aa4a074b0827
+  skills/bubbletea-v2/references/_template-v2/.golangci.yml: sha256:12d6399e17f352d466d2d85752047dae7fcb87de58de339dc94aecfa9f2107a7
+  skills/bubbletea-v2/references/_template-v2/.goreleaser.yaml: sha256:3d4c768b6865d0d9148c3a7fb46d4c3b0924383471713fa49270268582e3af91
+  skills/bubbletea-v2/references/_template-v2/LICENSE: sha256:2963ff8f76a7cb32c80021856e4626c6fee8a8e48c1c32cb8c21ed2705dc3b44
+  skills/bubbletea-v2/references/_template-v2/README.md: sha256:861d000885a06d1c5f79278518b040bbb20e981b4dfb9ca246a1a953faf68826
+  skills/bubbletea-v2/references/_template-v2/go.mod: sha256:3b1e52dddc46623ad08564d261b8d12bf01f0ab7ee3b75e17b2264a5fbe6b4d7
+  skills/bubbletea-v2/references/_template-v2/go.sum: sha256:f767fc7ef55be1dbc5e73d1ba3eaa7d86b5da92fe2b5b417279b32d8752e19df
+  skills/bubbletea-v2/references/_template-v2/main.go: sha256:1056935bdcab1e3c6796bdf04e671cd0a29e4108f7872b4880657cac08e6ba35
   skills/copier/README.md: sha256:33333b97bdc551c09b8493066e2db6a79804373b1f626626ca3605859e117e7e
   skills/copier/SKILL.md: sha256:2c036dd73dd224abdcdac6bd964ade71855fc322fbe94f4d50262e4f06fcdb01
   skills/copier/references/advanced-patterns.md: sha256:68f94ccb2f4b12e05a1991576d804376011f41b25aa3284ff327b582c04d5693
+  skills/golang-code-style/SKILL.md: sha256:9c46195a960ee5b355fb5e3cb6051b85fc2eefc0514ab93d3e4c0ed90e86e553
+  skills/golang-code-style/evals/evals.json: sha256:a439625516667ab0e60e58003294da3c0cf5a579d1c4741c5b5a57514ec35356
+  skills/golang-code-style/references/details.md: sha256:3969d18fb54e59c032de0463b44b6b5bd125dfe8b726ef0f009190da81f3df07
+  skills/golang-error-handling/SKILL.md: sha256:c138ec97130f0422619f4749151fcca6863928280d9ce59425263b2bb2ba9ffa
+  skills/golang-error-handling/evals/evals.json: sha256:cad2d92e3adeacb013a7275b2e9a94a5df6e51258461bd573d3890cd6b32bd13
+  skills/golang-error-handling/references/error-creation.md: sha256:104e7a50a6c68731046b4c50e43d0f3a489b3302177ca5a191e3e7dad427fc57
+  skills/golang-error-handling/references/error-handling.md: sha256:970195b39ba9328e07763e8b01a9470bb5120e3c2c1230262d85ef187f2ae79a
+  skills/golang-error-handling/references/error-wrapping.md: sha256:546a8a969021a0573d350727a143117d7baac945d93523eebb0c391862b5b18b
+  skills/golang-lint/SKILL.md: sha256:e1ee8ed11eeba1bbdaa2276cdf6c5e2017796e0db541db0eb3f0bfb7ce689cba
+  skills/golang-lint/assets/.golangci.yml: sha256:10192b1981786afd21ea39553eb6639a21d6f903d32150355e7bc559828be2e5
+  skills/golang-lint/evals/evals.json: sha256:2b14d5e7475f99b192e2c4546a54394039a34c45ae2c90bfab5445fd7f98c8f6
+  skills/golang-lint/references/linter-reference.md: sha256:dd4526f1eafebbbc3c17ce57714eedc7ba6ec5cfa678e5ee6a24afef02ea4c18
+  skills/golang-lint/references/nolint-directives.md: sha256:be12adeb536e134398243b8cee0433eb27fefabae3f13092b826198c5e461067
+  skills/golang-naming/SKILL.md: sha256:042283fffce76fa11de1267cb06b55a8c9b0443840425d4cec75970478a59e67
+  skills/golang-naming/evals/evals.json: sha256:450298ba90598fcaaff513e057c0de7c1a61ab2f1c8125f1ac26129860b4829c
+  skills/golang-naming/references/functions-methods.md: sha256:af0d08af3cda6df1c84e48660f21d1f5a42b5b776335493c0c04c8869c2c5931
+  skills/golang-naming/references/identifiers.md: sha256:7a79b7db17805ad0b90ecada0ee5c0b5ccd75b3e0ff8146559a8c7ddde2fe9bf
+  skills/golang-naming/references/packages-files.md: sha256:e507bd5a1b2fd690638de969084c14a9cbd7ca1038e1e51a297120672b27f8c1
+  skills/golang-naming/references/testing.md: sha256:be7066959d1eb1da03b38ea93a2e7d6d69d3ed82b0bb5d0600a9e4065a819471
+  skills/golang-naming/references/types-errors.md: sha256:826a7f1b81c25e0deecac8910340c3a72255c11bb81896b8f87be307f263b700
+  skills/golang-popular-libraries/SKILL.md: sha256:77eda103ea0dc1262ea7dc69666ddfb230f3f6976864009c56a3d0c5fdeba1f7
+  skills/golang-popular-libraries/evals/evals.json: sha256:9d417e2e9a55e5e8dbdead8ce2f0baaa70c2fa21d4837c0aa4e6588cafb60b99
+  skills/golang-popular-libraries/references/libraries.md: sha256:fcdfc8f36a78e10620f879355f4de7e0b003e3fe25f985040c14a7e359f45e25
+  skills/golang-popular-libraries/references/stdlib.md: sha256:9fbf0630105532f9370752faea5b301911786985a73212e9835804af8c7cebd3
+  skills/golang-popular-libraries/references/tools.md: sha256:0260ab480e26b87811ce9115eccf1570433775e55dd83a160c41cdfb7144e3c4
+  skills/golang-project-layout/SKILL.md: sha256:353ed9ca89a415f55425872d9418bdd47db75b89b741259d6b23393943d0201f
+  skills/golang-project-layout/assets/.gitignore: sha256:e4c2672f86a9d58a16813d8e81db033ed7d29c9b89493c4f6b9b137f686cb78a
+  skills/golang-project-layout/assets/Makefile: sha256:acbaa2d043981784bc2543c44990bde67c7a9d2607047f2ad71633b3e8107ab9
+  skills/golang-project-layout/evals/evals.json: sha256:52939e6dd7a7ab5af1e329865f3fd59c3212a1106182b5298cdf5adf369aebc7
+  skills/golang-project-layout/references/config.md: sha256:4e0d6440110bba5a77434dd19ffc69f7b4ff3da2bec2a06e06bb100fe34003c1
+  skills/golang-project-layout/references/directory-layouts.md: sha256:de5cf91cd15d22def80682b68a663dd02282f640a4d6402fc0785d26988cd53d
+  skills/golang-project-layout/references/testing-layout.md: sha256:f56dc749876380f31a0d639131bdd52755afa462835e9cabdd9b99855a32c8a4
+  skills/golang-project-layout/references/workspaces.md: sha256:6101bf66e90601043070c1770c31b3141f777a96bef6fb9b1a73f2beb80b6e64
+  skills/golang-spf13-cobra/SKILL.md: sha256:96242c4f95359a8fbf177da14be34326993b766b2b8b146fb7351b52b4888de1
+  skills/golang-spf13-cobra/evals/evals.json: sha256:6ba662758249b83bcfc9f66adfaa780651c7913400aef51839b2f0afaf00b38c
+  skills/golang-spf13-cobra/references/commands-and-args.md: sha256:30ff6d61b9ba030799a6dc089a2f1404675e10115f6eb2626c5599875f30025b
+  skills/golang-spf13-cobra/references/completions.md: sha256:3f6122cd6ee9c1527ceac0ce42f427e9af0f4de39b840923dd5cd16cb064ae07
+  skills/golang-spf13-cobra/references/flags.md: sha256:534591a78c261aaff97687b232faaec969508b0f62eefdea50d25d649183d435
+  skills/golang-spf13-cobra/references/generators.md: sha256:be13fbb06dfb715ac6e25d924d41b6a108c546ee627445beedb8e1b2406722d1
+  skills/golang-spf13-cobra/references/testing.md: sha256:d7107f8efbf76f244717f155e2e182fe0c076c61d48ffff6fddde9a15834ce5e
+  skills/golang-spf13-viper/SKILL.md: sha256:1ffa38e31db9d63498ffb0dbdf0e6a722cd523ad9fd120eae0c1524949a5e186
+  skills/golang-spf13-viper/evals/evals.json: sha256:f588f104eeab1f4a3cf650a295d23067f0d01a05382e08bdd40d61f06ebfaafa
+  skills/golang-spf13-viper/references/binding-and-env.md: sha256:be2220b47b266f02e660737d6e6d98da8fe4aa230f2fc4562143ec16d6d8ecd1
+  skills/golang-spf13-viper/references/sources-and-formats.md: sha256:049ad6645c2fecf5a73162d7b83f7b4cfafe30e7ad336ee0615725df26481472
+  skills/golang-spf13-viper/references/testing-and-isolation.md: sha256:293a25b5fdc576e0ddcae8089644aa373268fb2c649ae46849bcff36ff3f4b80
+  skills/golang-spf13-viper/references/unmarshal.md: sha256:f31f2a4b35217b10f772260b415367ef77b2cad1a72bb5d56711d24773aa485d
+  skills/golang-spf13-viper/references/watch-and-reload.md: sha256:d5f0ca6f4bc45fdfbb57ace3f11832da9e0f64ce182cc1020bc305c889090477
   skills/grill-me/SKILL.md: sha256:2630167f799732d4b3bb873b87729215359b79112f936594bf8286cbace21030
   skills/grill-with-docs/ADR-FORMAT.md: sha256:f1f36cd3f8d3b6474ddd5855da4e233bfc4ae1a1c5024909ccf11871819a41b2
   skills/grill-with-docs/CONTEXT-FORMAT.md: sha256:8f6baaa3b1c91644bd7c600196b1aee781d5f525c7c345db8cdfbfb368329a05
   skills/grill-with-docs/SKILL.md: sha256:ffbaae51d42d4cda8e7997f171ee0a519e0a255e9449a954bf79222c37ea6f48
+  skills/huh-v2/SKILL.md: sha256:587cb3f0ad15266d53043803795dccc70ededfa1b66c78a98d8a0ec9ed3cbeef
+  skills/huh-v2/references/API.md: sha256:b5bd9807d1e5d9ce2af89388f34097704aab55d7642d5241e0941ebbd7e6f62a
+  skills/huh-v2/references/_examples/accessibility/main.go: sha256:6ff90f42b9e33ad2732207b7a92d021561109c432bc70f78ce9394771a131307
+  skills/huh-v2/references/_examples/bubbletea/main.go: sha256:b31542dfd3bbb197a27d7b56f03fc02b2de1a238d1fea72f8d0eedaeb879f823
+  skills/huh-v2/references/_examples/burger/main.go: sha256:ab78a0d888b9bb1b8ec66b5d4f872c8844ece7dc9faddaca5d4086fbce33037b
+  skills/huh-v2/references/_examples/conditional/main.go: sha256:cb95e802ba2f9375f1385eea257e522d75e26873a3baae1842a116ef101e4c57
+  skills/huh-v2/references/_examples/dynamic-country/main.go: sha256:81ed49b347d2e403a143a27acffc0d08d8c855cb6aac859925e25aa2d5f2a119
+  skills/huh-v2/references/_examples/filepicker/main.go: sha256:bf9dc4e1b5693a7161c32d5012b8478d80a02e921ef10aae5c0b36c09dfab578
+  skills/huh-v2/references/_examples/hide/main.go: sha256:fb4fd4dd069152d8958352c52db90ecd17f493a3243a427f9a64d23f2b059227
+  skills/huh-v2/references/_examples/layout/main.go: sha256:3a4d0ae2ff6479e1b45f282c858272f7df0dfc2cce8f995620fd49bace3850fb
+  skills/huh-v2/references/_examples/spinner/main.go: sha256:d0dfa0aeecf1ef899eeb208a5b7611b6a3b72dbb0baf4b10623e85d15aec78d3
+  skills/huh-v2/references/_examples/theme/main.go: sha256:f14f5bc9b72ff6e5d4189911ce9f71da1cda459a6a6c9f1da76a7ce6e4e80b82
   skills/improve-codebase-architecture/DEEPENING.md: sha256:d6ec33fb6bf127d874b9c57546bfec7a4c8a6058f246e781758dc06ddffad889
   skills/improve-codebase-architecture/INTERFACE-DESIGN.md: sha256:5d424e9fc94bae75a0932c66a8295b830aba8015eedd8142b59842c4e75cfd19
   skills/improve-codebase-architecture/LANGUAGE.md: sha256:6feca2140439c54a774749e8367f18350899ff69c777144ed2248cd4407949fa
   skills/improve-codebase-architecture/SKILL.md: sha256:27632c358fccc006e8c81161f1a38da2b89c9e875edc137bb0e84ec8e5d63e99
   skills/justfile-expert/REFERENCE.md: sha256:7a9f36afc32ccb768e524e95da3b4d375e953431df4bb28b82f45380b68c0c1d
   skills/justfile-expert/SKILL.md: sha256:3cda12fe6aa438a37e35d8547ea98907ac723db7b3f7f488173fb0282b295d7d
+  skills/lipgloss-v2/SKILL.md: sha256:70d2d348dd78c5f28aded6f5cfbcd47332dc5bf97b2bf8e39deabb111ce14a8e
+  skills/lipgloss-v2/references/API.md: sha256:7d9afd16c0fc29bc97fa2f5b922abaaa44df83fe353f817e2aca6f41e880a49b
+  skills/lipgloss-v2/references/MIGRATION.md: sha256:e3caa0327a7d125fd4f72c66e4dc17d9abff560334fd660a26b7e4afd5262070
+  skills/lipgloss-v2/references/_examples/blending-1d.go: sha256:4e1fb235c24798eb0d5db2bde18029515b27186f2e535e572093a766b43dd090
+  skills/lipgloss-v2/references/_examples/color-bubbletea.go: sha256:99794d0851142f703ab02d1ae4236f96f3aae38e4d51de1a6c4b2ea96356fe4e
+  skills/lipgloss-v2/references/_examples/color-standalone.go: sha256:8a8b437b560f443993cc853bc45e1d800529f60da2447e9218a3f91861f89c62
+  skills/lipgloss-v2/references/_examples/compositing.go: sha256:b5718023e8f0b4a16e030b707e1da871cd2aa8629bd853f30aa5abdb43653e00
+  skills/lipgloss-v2/references/_examples/huh-theme.go: sha256:bf70981328536d83500d541e0bde20e3eaa8790bf7c461b799da5f3a9a69902d
+  skills/lipgloss-v2/references/_examples/layout.go: sha256:bde5b637c0ae4f7e03c3209fcea0a8b60ea35abc1f70a03da5b0ee4c0f89f604
+  skills/lipgloss-v2/references/_examples/list-grocery.go: sha256:20da84d4e5afe6dd264b6c8f61b837d9538e5d9e3c7245b344fc53eb63a7a164
+  skills/lipgloss-v2/references/_examples/table-languages.go: sha256:f7f381e8803cb7d73bfbd2bbedd9124033d26b026299cab729cf60e6d25bae0b
   skills/repo-copier/.vscode/settings.json: sha256:49de07a66e9339bb6bdde43ab607a3270d2267aaa858d5cf23924c777527cc6a
   skills/repo-copier/LICENSE: sha256:dad702a20fb01383b7ca8f55c89c454356c9ea1615186e12ec553a2ccf18808b
-  skills/repo-copier/Makefile: sha256:87851e93e1f4eed7126ceaecc432f6dab1ff6a5db4295d723e7f2e906168a08e
+  skills/repo-copier/Makefile: sha256:ea7739c420b9d988f80da9ac88fa4408a3345066eb25a698c4b7962dbfa7ad00
   skills/repo-copier/README.md: sha256:53b9e513cc8c935cbcb5e09b1aca1d565468182715064a50646a7fcad514dd30
   skills/repo-copier/SKILL.md: sha256:2faf7ccc8b91bd4c699ae9243942a1b3ecafce3f1b5f8390344faca0ba9fb9fa
   skills/repo-copier/VERSION: sha256:9fd28642d3aca191e5c7fc2383cfd6fabb2aac8743f029dabb8989ac584e31bc
@@ -55,6 +256,9 @@ checksums:
   skills/setup-matt-pocock-skills/issue-tracker-gitlab.md: sha256:94c574647c4755f2a807742f5e78e7cef586c100266d54501d0e55445c1b1807
   skills/setup-matt-pocock-skills/issue-tracker-local.md: sha256:b29119c514b99c5d01527215581a09425be941fe186f359a5685042b9b77485b
   skills/setup-matt-pocock-skills/triage-labels.md: sha256:4f53c9b40ce2651e3611aa090eaedbd6dbc9b71ef8c5f7e65eac0d8263190d0d
+  skills/taskfile-dev/SKILL.md: sha256:c2f4afe7a4b11b7817415b7e1dfc9f868d0a34de7175d9ce7b012999c9c104b5
+  skills/taskfile-dev/references/schema.md: sha256:6cf7edc047909a0a619649c5cd5b3c3c0c41e3d7983c34f852dff02179786298
+  skills/taskfile-dev/references/templating.md: sha256:708be4d6d90827cf079a7e1e55a027f2c11d3a94e551066a620887b89ff8d447
   skills/td-task-management/SKILL.md: sha256:a6788f4385c3ceb0595bd00cfc6d20c44a29dc1fadb1d5150dc2abee3e646e80
   skills/td-task-management/references/ai_agent_workflows.md: sha256:bfe8322a60485d56bb11c7db5a4b85d89169f4b6aaf514997b385d2fa64f87bc
   skills/td-task-management/references/quick_reference.md: sha256:8916442063a800b49a324f591429b99689d31c89a7b2a1e83577153b8a474af1

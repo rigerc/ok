@@ -7,12 +7,13 @@ mcp.json
 
 # docs, contex
 ./docs/
-
+docs
 # agents
 agentsmesh.local.yaml
 .agentsmeshcache
 .agentsmesh/.lock.tmp
 .agentsmesh/packs/
+.agents
 ./.agents/
 !/.agents/skills/*
 .pi/skills/*
