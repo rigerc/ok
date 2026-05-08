@@ -19,6 +19,7 @@ It is designed for projects that use Task as their automation layer but want a f
 - Common Task flag forwarding: `--dry`, `--force`, `--watch`, `--parallel`, `--concurrency`, `--failfast`, `--output`, `--color`, `--yes`, `--interactive`, `--verbose`, `--silent`, `--status`, and `--summary`.
 - Optional hook convention previews for `_global:pre`, `_global:post`, `_<app>:pre`, and `_<app>:post`.
 - Add new wrapper commands with `ok add cmd1 cmd2` or an interactive wizard.
+- Edit wrapper commands with `ok edit cmd` or an interactive picker.
 - Remove wrapper commands with `ok rem cmd1 cmd2` or an interactive picker.
 - Shell completions for Bash, Zsh, Fish, and PowerShell.
 - `gen-example` command for writing the bundled example Taskfile.
@@ -114,6 +115,7 @@ ok [task] [-- args...]
 ok run [task] [-- args...]
 ok list [--json] [--list-all] [--sort default|alphanumeric|none]
 ok add [cmd...]
+ok edit [cmd]
 ok rem [cmd...]
 ok gen-example
 ok completion [bash|zsh|fish|powershell]
@@ -150,6 +152,12 @@ ok add gemini aider
 
 # Start the add wizard
 ok add
+
+# Edit a wrapper task's name, shell command, or description
+ok edit gemini
+
+# Pick a wrapper task to edit
+ok edit
 
 # Remove wrapper tasks and matching placeholder hooks
 ok rem gemini aider
@@ -224,6 +232,8 @@ tasks:
 ```
 
 In the picker, press <kbd>Tab</kbd> to expand hook details when hooks are available.
+
+`ok edit [cmd]` edits wrapper tasks that call `_run` with `vars.APP` and `vars.COMMAND`; when you rename a wrapper, matching `_<cmd>:pre` and `_<cmd>:post` placeholder hooks are renamed too.
 
 Full convention: [docs/hook-convention.md](docs/hook-convention.md).
 

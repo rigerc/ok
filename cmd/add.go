@@ -18,8 +18,8 @@ var addCmd = &cobra.Command{
 }
 
 func executeAdd(_ *cobra.Command, args []string) error {
-	if taskfilePath == "" {
-		return fmt.Errorf("no Taskfile found; use -t to specify one")
+	if err := ensureTaskfileForAdd(); err != nil {
+		return err
 	}
 
 	specs, err := commandSpecsFromArgs(args)

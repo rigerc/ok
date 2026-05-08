@@ -35,7 +35,7 @@ func init() {
 	addRunFlags(rootCmd)
 
 	rootCmd.PersistentPreRunE = func(cmd *cobra.Command, _ []string) error {
-		if cmd == genExampleCmd || cmd == completionCmd {
+		if cmd == genExampleCmd || cmd == completionCmd || cmd == initCmd || cmd == addCmd {
 			return nil
 		}
 

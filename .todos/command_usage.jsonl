@@ -132,3 +132,35 @@
 {"ts":"2026-05-08T00:39:08.743754663+02:00","cmd":"review","session":"ses_ab450c","ok":true,"dur_ms":129}
 {"ts":"2026-05-08T00:39:18.513048316+02:00","cmd":"ws","sub":"handoff","flags":{"done":"[Test/architecture work committed in 8f5612d]","remaining":"[Full App command factory refactor is documented but not implemented as a code refactor.]","review":"true"},"session":"ses_ab450c","ok":true,"dur_ms":476}
 {"ts":"2026-05-08T01:08:31.316656322+02:00","cmd":"list","flags":{"status":"[in_progress,in_review]"},"session":"ses_ab450c","ok":true,"dur_ms":8}
+{"ts":"2026-05-08T01:57:39.318344686+02:00","cmd":"create","flags":{"acceptance-file":"/tmp/edit-command-acceptance.md","description-file":"/tmp/edit-command-plan.md","priority":"P1","type":"feature"},"session":"ses_ab450c","ok":true,"dur_ms":137}
+{"ts":"2026-05-08T01:57:43.393834003+02:00","cmd":"link","session":"ses_ab450c","ok":true,"dur_ms":89}
+{"ts":"2026-05-08T01:57:43.563087259+02:00","cmd":"show","session":"ses_ab450c","ok":true,"dur_ms":3}
+{"ts":"2026-05-08T18:07:13.643137842+02:00","cmd":"list","flags":{"all":"true","json":"true"},"session":"ses_ab450c","ok":true,"dur_ms":9}
+{"ts":"2026-05-08T18:07:13.643130057+02:00","cmd":"info","flags":{"json":"true"},"session":"ses_ab450c","ok":true,"dur_ms":93}
+{"ts":"2026-05-08T18:08:45.141288655+02:00","cmd":"version","flags":{"short":"true"},"session":"ses_ab450c","ok":true,"dur_ms":1}
+{"ts":"2026-05-08T18:09:18.843740032+02:00","cmd":"usage","flags":{"new-session":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":77}
+{"ts":"2026-05-08T18:09:18.999952456+02:00","cmd":"show","session":"ses_0ba8de","ok":true,"dur_ms":3}
+{"ts":"2026-05-08T18:10:02.724334417+02:00","cmd":"list","flags":{"all":"true","json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":7}
+{"ts":"2026-05-08T18:10:02.724214259+02:00","cmd":"info","flags":{"json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":85}
+{"ts":"2026-05-08T18:12:05.983757882+02:00","cmd":"list","flags":{"all":"true","json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":5}
+{"ts":"2026-05-08T18:12:05.982698594+02:00","cmd":"info","flags":{"json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":86}
+{"ts":"2026-05-08T18:12:34.519317722+02:00","cmd":"start","session":"ses_0ba8de","ok":true,"dur_ms":152}
+{"ts":"2026-05-08T18:12:34.773883174+02:00","cmd":"log","session":"ses_0ba8de","ok":true,"dur_ms":85}
+{"ts":"2026-05-08T18:12:34.969776395+02:00","cmd":"link","session":"ses_0ba8de","ok":true,"dur_ms":152}
+{"ts":"2026-05-08T18:12:39.157420764+02:00","cmd":"list","flags":{"all":"true","json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":5}
+{"ts":"2026-05-08T18:12:39.15716018+02:00","cmd":"info","flags":{"json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":90}
+{"ts":"2026-05-08T18:12:57.621164837+02:00","cmd":"list","flags":{"all":"true","json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":5}
+{"ts":"2026-05-08T18:12:57.620826436+02:00","cmd":"info","flags":{"json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":85}
+{"ts":"2026-05-08T18:13:35.387021367+02:00","cmd":"handoff","flags":{"decision":"[\"Blank edited command/description reuse existing normalizeCommandSpec behavior, so blank command resets to '\u003cname\u003e {{.CLI_ARGS}}' and missing CLI_ARGS is appended. Picker is scoped to public tasks matching the _run wrapper shape.\"]","done":"[\"Added internal/taskfile ReadCommandSpec, ListCommandSpecs, and UpdateCommand for ok wrapper tasks; added cmd/edit.go with ok edit/ed, picker, edit form, abort no-op handling; updated README usage/examples/hook note; added taskfile and cmd unit tests.\"]","remaining":"[Reviewer should verify interactive TUI flow manually if desired; automated tests cover mutation helpers and non-interactive command helpers.]"},"session":"ses_0ba8de","ok":true,"dur_ms":160}
+{"ts":"2026-05-08T18:13:35.652729841+02:00","cmd":"review","session":"ses_0ba8de","ok":true,"dur_ms":96}
+{"ts":"2026-05-08T18:13:38.205048202+02:00","cmd":"show","session":"ses_0ba8de","ok":true,"dur_ms":72}
+{"ts":"2026-05-08T18:16:26.989121696+02:00","cmd":"list","flags":{"all":"true","json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":5}
+{"ts":"2026-05-08T18:16:26.98911322+02:00","cmd":"info","flags":{"json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":89}
+{"ts":"2026-05-08T18:18:24.608493985+02:00","cmd":"list","flags":{"all":"true","json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":6}
+{"ts":"2026-05-08T18:18:24.608219926+02:00","cmd":"info","flags":{"json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":86}
+{"ts":"2026-05-08T18:18:52.025158367+02:00","cmd":"list","flags":{"all":"true","json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":7}
+{"ts":"2026-05-08T18:18:52.024872646+02:00","cmd":"info","flags":{"json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":85}
+{"ts":"2026-05-08T18:19:10.185172158+02:00","cmd":"list","flags":{"all":"true","json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":6}
+{"ts":"2026-05-08T18:19:10.185256869+02:00","cmd":"info","flags":{"json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":87}
+{"ts":"2026-05-08T18:22:28.594127954+02:00","cmd":"list","flags":{"all":"true","json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":6}
+{"ts":"2026-05-08T18:22:28.594352169+02:00","cmd":"info","flags":{"json":"true"},"session":"ses_0ba8de","ok":true,"dur_ms":94}
