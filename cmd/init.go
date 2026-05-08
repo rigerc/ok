@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 
 	huh "charm.land/huh/v2"
+	"charm.land/lipgloss/v2"
 	"github.com/rigerc/ok/internal/taskfile"
 	"github.com/spf13/cobra"
 )
@@ -149,6 +150,7 @@ func confirmOverwrite(path string) (bool, error) {
 			huh.NewConfirm().
 				Title("Overwrite existing Taskfile?").
 				Description(path).
+				WithButtonAlignment(lipgloss.Left).
 				Value(&confirmed),
 		),
 	).WithTheme(huh.ThemeFunc(OkTheme))

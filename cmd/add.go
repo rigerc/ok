@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	huh "charm.land/huh/v2"
+	"charm.land/lipgloss/v2"
 	"github.com/rigerc/ok/internal/taskfile"
 	"github.com/spf13/cobra"
 )
@@ -83,6 +84,7 @@ func promptCommandSpec() (taskfile.CommandSpec, bool, error) {
 				Value(&spec.Desc),
 			huh.NewConfirm().
 				Title("Add command?").
+				WithButtonAlignment(lipgloss.Left).
 				Value(&confirmed),
 		),
 	).WithTheme(huh.ThemeFunc(OkTheme))

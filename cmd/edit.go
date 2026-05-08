@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	huh "charm.land/huh/v2"
+	"charm.land/lipgloss/v2"
 	"github.com/rigerc/ok/internal/taskfile"
 	"github.com/spf13/cobra"
 )
@@ -129,6 +130,7 @@ func promptCommandEdit(spec taskfile.CommandSpec) (taskfile.CommandSpec, bool, e
 				Value(&spec.Desc),
 			huh.NewConfirm().
 				Title("Save changes?").
+				WithButtonAlignment(lipgloss.Left).
 				Value(&confirmed),
 		),
 	).WithTheme(huh.ThemeFunc(OkTheme))

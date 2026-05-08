@@ -6,6 +6,7 @@ import (
 	"os"
 
 	huh "charm.land/huh/v2"
+	"charm.land/lipgloss/v2"
 	"github.com/spf13/cobra"
 )
 
@@ -31,6 +32,7 @@ var genExampleCmd = &cobra.Command{
 			huh.NewGroup(
 				huh.NewConfirm().
 					Title(title).
+					WithButtonAlignment(lipgloss.Left).
 					Value(&confirmed),
 			),
 		).WithTheme(huh.ThemeFunc(OkTheme)).Run(); err != nil {

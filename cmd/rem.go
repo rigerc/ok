@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	huh "charm.land/huh/v2"
+	"charm.land/lipgloss/v2"
 	"github.com/rigerc/ok/internal/taskfile"
 	"github.com/spf13/cobra"
 )
@@ -97,6 +98,7 @@ func promptCommandsToRemove(path string) ([]string, bool, error) {
 				}),
 			huh.NewConfirm().
 				Title("Remove selected commands and matching hooks?").
+				WithButtonAlignment(lipgloss.Left).
 				Value(&confirmed),
 		),
 	).WithTheme(huh.ThemeFunc(OkTheme))
